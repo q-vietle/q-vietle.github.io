@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Projects | Quoc Viet Le</title>
-  <meta name="description" content="Data analysis and machine learning projects by Quoc Viet Le: a Ho Chi Minh City real estate price map and a King County house price analysis.">
+  <meta name="description" content="Data analysis and machine learning projects by Quoc Viet Le: vaccine sentiment on Twitter, a Ho Chi Minh City real estate price map, and King County house prices.">
   <meta name="theme-color" content="#0a4560">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232563eb'/%3E%3Ctext x='32' y='42' font-family='Georgia,serif' font-size='28' font-weight='700' text-anchor='middle' fill='white'%3EQL%3C/text%3E%3C/svg%3E">
   <script>
@@ -46,6 +46,18 @@
     <div class="container">
       <h1 class="reveal">Projects</h1>
       <div class="project-list">
+
+        <article class="card feature reveal">
+          <a class="feature-media" href="vaccine-sentiment/index.html" target="_blank" rel="noopener" aria-label="Open the vaccine sentiment analysis report in a new tab">
+            <img src="vaccine-sentiment/preview.png" width="1560" height="585" loading="lazy" alt="Daily sentiment patterns for Pfizer, Moderna, and AstraZeneca during 2020–2021">
+          </a>
+          <div class="feature-body">
+            <h3><a href="vaccine-sentiment/index.html" target="_blank" rel="noopener">COVID-19 Vaccine Sentiment on Twitter</a></h3>
+            <p>An observational analysis of vaccine discussion using local LLM sentiment labels, change-point detection, interrupted time series, and rolling-origin forecasts. Pfizer and Moderna show a shared late-July decline, while placebo timing checks limit causal interpretations of event associations. Trend + ARMA improves Pfizer forecast MAE by 42.6% against naive; Moderna's advantage over the historical mean is only 1.9%. The report documents the design, methods, findings, uncertainty, and reproducible results.</p>
+            <ul class="chips"><li>Python</li><li>Ollama</li><li>Qwen2.5</li><li>Time series</li><li>statsmodels</li><li>PELT</li><li>Backtesting</li></ul>
+            <p class="links"><a href="vaccine-sentiment/index.html" target="_blank" rel="noopener">Read the analysis report ↗</a></p>
+          </div>
+        </article>
 
         <article class="card feature reveal">
           <a class="feature-media" href="king-county/index.html" target="_blank" rel="noopener" aria-label="Open the King County report in a new tab">
