@@ -59,7 +59,7 @@
       <div>
         <p class="eyebrow">M.S. Student in Statistics</p>
         <h1>Quoc Viet Le</h1>
-        <p class="lead">University of Wisconsin&ndash;Madison</p>
+        <p class="lead">University of Wisconsin&ndash;Madison &middot; graduating December 2026</p>
         <p class="hero-actions">
           <a class="btn btn-primary" href="projects/index.html">View projects</a>
           <a class="btn" href="https://github.com/q-vietle" target="_blank" rel="noopener">GitHub</a>
@@ -69,31 +69,52 @@
     </div>
   </section>
 
-  <!-- About & research interests -->
+  <!-- About -->
   <section id="about" class="section">
     <div class="container reveal">
-      <h2>About &amp; Research Interests</h2>
+      <h2>About</h2>
       <p class="about-lead">
-        I am an M.S. student in Statistics at the University of Wisconsin&ndash;Madison, graduating in December 2026. My research is organised around one question:
-        <em>when can we trust what a machine learning model tells us?</em>
+        I am an M.S. student in Statistics at the University of Wisconsin&ndash;Madison, graduating in December 2026, with a B.S. in Mathematics (Departmental Honors) from the University of Kansas.
+        My work spans research on ensemble learning, statistical consulting with real research groups, and applied predictive modeling, time series and experimental design in R and Python.
       </p>
       <ol class="interests">
         <li>
-          <h3>Understanding: interpretability</h3>
-          <p>A prediction is easier to trust when we can see what produced it. I study what models represent internally and which parts of them drive a decision, in classical learners and in modern networks and language models. The standard I hold explanations to is that they can be tested, not just told as plausible stories.</p>
+          <h3>Ensemble learning: how randomization helps</h3>
+          <p>With Prof. Joonha Park, I study how the randomness used to build ensembles (how training sets are resampled and how trees are randomized) affects predictive performance, through large simulation studies, Dirichlet resampling for bagging, and a framework that compares feature, row and depth randomization.</p>
         </li>
         <li>
-          <h3>Guaranteeing: distribution-free uncertainty</h3>
-          <p>An explanation does not tell us how often a model is wrong. Conformal prediction does: it turns almost any predictor into one with finite-sample coverage, with no assumption about the data distribution and no need for the model to be correct. I am interested in making these guarantees sharper and adaptive to each input, and in using what interpretability reveals (where the model is confident for the wrong reasons) to decide where intervals should be wide.</p>
+          <h3>Statistical consulting and experimental design</h3>
+          <p>In the STAT 998 consulting clinic I take a client&rsquo;s question and raw data to a written report: data checks, clarifying questions, methods that fit the study design (randomized block designs, repeated measures, shape data, paired high-dimensional data, image data), and reproducible R reports that non-statisticians can act on.</p>
         </li>
         <li>
-          <h3>Transferring: LLM intuition for classical tasks</h3>
-          <p>Language models solve problems nobody trained them for, through in-context learning and rich learned representations. I ask what this means for the tasks statisticians have worked on for decades, such as tabular prediction, regression and forecasting. The old tools in turn give a way to check the new ones: interpretability to see <em>what</em> an LLM uses on a classical task, and conformal prediction to say <em>how far</em> its answer can be believed.</p>
+          <h3>Machine learning for science</h3>
+          <p>With Prof. Peter Chien, I am developing Bayesian optimization that uses gradient information to fit machine learning interatomic potentials, benchmarked on the SuperSalt molten-salt dataset.</p>
         </li>
       </ol>
-      <p class="thread"><strong>The thread:</strong> interpretability explains a model, conformal prediction certifies it, and LLM intuition proposes new models worth explaining and certifying.</p>
       <ul class="tags">
-        <li>Interpretable ML</li><li>Conformal prediction</li><li>Distribution-free inference</li><li>Uncertainty quantification</li><li>Language models</li><li>Classical statistical learning</li>
+        <li>Ensemble learning</li><li>Predictive modeling</li><li>Experimental design</li><li>Statistical consulting</li><li>Bayesian optimization</li><li>Time series</li><li>Reproducible analysis</li>
+      </ul>
+
+      <h3 class="sub">Education</h3>
+      <ul class="rows">
+        <li><span class="year">Dec 2026</span><div>
+          <p class="pub-title">M.S. Statistics, University of Wisconsin&ndash;Madison</p>
+          <p class="meta">Expected December 2026 &middot; GPA 3.61/4.00</p>
+          <p class="meta">Coursework: Mathematical Statistics; Linear Models; Experimental Design; Missing Data; Probability/Measure Theory; Stochastic Processes; Foundations of Machine Learning; Reinforcement Learning; Generative AI; Conformal Prediction; Computer Vision; Geometric/Topological Analysis; Statistical Consulting.</p></div></li>
+        <li><span class="year">May 2024</span><div>
+          <p class="pub-title">B.S. Mathematics, Departmental Honors, The University of Kansas</p>
+          <p class="meta">GPA 3.69/4.00</p>
+          <p class="meta">Coursework: Mathematical Analysis (graduate); Linear Algebra (graduate); Statistical Learning (graduate); Regression Analysis; Time Series Analysis; Partial Differential Equations; Data Structures; Programming in Python.</p></div></li>
+      </ul>
+
+      <h3 class="sub">Skills</h3>
+      <ul class="rows">
+        <li><span class="year">Programming</span><div><p class="meta">Python, R, SQL (PostgreSQL/PostGIS), C++, MATLAB, JavaScript, Haskell, HTML/CSS</p></div></li>
+        <li><span class="year">Python</span><div><p class="meta">pandas, NumPy, SciPy, scikit-learn, statsmodels, matplotlib, PyTorch, TensorFlow, OpenCV, Pydantic, BeautifulSoup, PyArrow, H3, pytest</p></div></li>
+        <li><span class="year">R</span><div><p class="meta">tidyverse (dplyr, tidyr, ggplot2), R Markdown, glmnet, ranger, XGBoost, gbm, SHAP, lme4/nlme</p></div></li>
+        <li><span class="year">Tools</span><div><p class="meta">Git/GitHub, Docker, PostgreSQL/PostGIS, Ollama (local LLMs, e.g. Qwen2.5)</p></div></li>
+        <li><span class="year">Methods</span><div><p class="meta">Regression (linear, logistic, penalized), mixed models, ensemble methods (random forests, bagging, boosting), Bayesian inference and optimization, MCMC/Gibbs sampling, Monte Carlo simulation, bootstrap and permutation tests, multiple-testing adjustment, cross-validation, time series (ARMA, change-point detection, interrupted time series), experimental design, geometric morphometrics, conformal prediction, model interpretation (SHAP), numerical solvers (Newton&ndash;Raphson, Newton&ndash;Krylov)</p></div></li>
+        <li><span class="year">Languages</span><div><p class="meta">English (fluent), Vietnamese (fluent)</p></div></li>
       </ul>
     </div>
   </section>
@@ -109,6 +130,13 @@
             <p class="pub-title">Improving the Predictive Performance of Bootstrap Aggregating by Dirichlet Resampling</p>
             <p class="meta"><strong>Quoc Viet Le</strong>, Joonha Park. <em>Preprint</em></p>
             <p class="links"><a href="https://arxiv.org/abs/2609.21454" target="_blank" rel="noopener">arXiv:2609.21454</a></p>
+          </div>
+        </li>
+        <li>
+          <span class="year">In prep.</span>
+          <div>
+            <p class="pub-title">How randomization improves ensemble learning</p>
+            <p class="meta"><strong>Quoc Viet Le</strong>, Joonha Park. <em>Manuscript in preparation</em></p>
           </div>
         </li>
         <li>
@@ -129,27 +157,51 @@
     </div>
   </section>
 
-  <!-- Research experience -->
+  <!-- Research & consulting experience -->
   <section id="research" class="section">
     <div class="container reveal">
-      <h2>Research Experience</h2>
+      <h2>Research &amp; Consulting Experience</h2>
       <ul class="rows">
+        <li><span class="year">Sep 2026 &ndash; present</span><div>
+          <p class="pub-title">Statistical Consultant, STAT 998 (course-based consulting clinic)</p>
+          <p class="meta">University of Wisconsin&ndash;Madison &middot; 8 client projects in ecology, agronomy, entomology, fisheries, genomics, nutrition epidemiology and public health</p>
+          <ul class="bul">
+            <li><strong>Agronomy (net ecosystem carbon balance):</strong> analysed a randomized complete block design (3 blocks &times; 6 treatments, 18 plots) with nested gas sub-sampling; compared fixed vs. random block models, used orthogonal contrasts and an outlier-review workflow, and reported honestly that no practice could be reliably ranked.</li>
+            <li><strong>Entomology (ice-crawler shape vs. genetics):</strong> 143 specimens, 35 landmarks, 41 sites; Procrustes ANOVA/MANOVA and permutation tests with Holm adjustment across 22 genetic groups; leave-site-out classifiers showed the accuracy gain from location (about 67.8% to 85.3%) came back down when whole sites were withheld.</li>
+            <li><strong>Fisheries (fish age from spine photos):</strong> found before any modeling that ring marks drawn on the photos matched the consensus age for 71% of fish, and planned training on mark-free image quarters.</li>
+            <li><strong>Other clients:</strong> mixed models and permutation tests with temporal correlation for 266 howler-monkey trail surveys; adjusted logistic regression with confidence intervals on NHANES; paired per-transcript tests and F-tests on 45,101 transcripts; one value per animal for repeated-image copepod data; a reproducible audit of published COVID-19 estimates.</li>
+          </ul></div></li>
         <li><span class="year">Ongoing</span><div>
-          <p class="pub-title">Budgeted Lookahead for Oblique Decision Trees</p>
-          <p class="meta">Graduate research, University of Wisconsin&ndash;Madison</p>
-          <ul class="bul"><li>Developing budget-aware lookahead methods for structure learning in oblique decision trees.</li><li>Studying exact depth-two lookahead within the tree-construction process.</li></ul></div></li>
-        <li><span class="year">2025</span><div>
-          <p class="pub-title">Dirichlet Resampling for Bootstrap Aggregating</p>
-          <p class="meta">Research with Dr. Joonha Park</p>
-          <ul class="bul"><li>Proposed Dirichlet resampling as an alternative to bootstrap resampling in bagging to improve the predictive performance of ensemble models; co-authored preprint <a href="https://arxiv.org/abs/2609.21454" target="_blank" rel="noopener">arXiv:2609.21454</a>.</li></ul></div></li>
-        <li><span class="year">2023</span><div>
+          <p class="pub-title">Bayesian Optimization with Gradients for ML Interatomic Potentials</p>
+          <p class="meta">Graduate research with Prof. Peter Chien, Department of Statistics, UW&ndash;Madison</p>
+          <ul class="bul">
+            <li>Developing Bayesian optimization that exploits gradient information to fit machine learning interatomic potentials, aimed at the scale of the largest MLIP fit to date (Meta&rsquo;s EquiformerV2 trained on OMat24), with smaller OMat24 subsets for development.</li>
+            <li>Benchmarking on the SuperSalt molten-salt dataset and comparing against other MLIP families, including GRACE and kernel-based GAP.</li>
+          </ul></div></li>
+        <li><span class="year">Fall 2023 &ndash; present</span><div>
+          <p class="pub-title">Randomization and Resampling in Ensemble Learning</p>
+          <p class="meta">Research collaboration with Prof. Joonha Park, Department of Mathematics, University of Kansas</p>
+          <ul class="bul">
+            <li><strong>Dependent Sampling Forest</strong> (honors thesis, 2023&ndash;2024): an ensemble whose learners&rsquo; training sets come from dependent sampling, to reduce correlation among learners; received the Undergraduate Research Award.</li>
+            <li><strong>Dirichlet Resampling for Bootstrap Aggregating</strong> (2026): proposed Dirichlet resampling as an alternative to bootstrap resampling in bagging; co-authored preprint <a href="https://arxiv.org/abs/2609.21454" target="_blank" rel="noopener">arXiv:2609.21454</a>.</li>
+            <li><strong>How randomization improves ensemble learning</strong> (manuscript in preparation): a framework placing feature, row and depth randomization on one plane of mean tree error vs. ensemble error, with a bootstrap test of whether their curves coincide.</li>
+            <li>Simulation study of 120 dataset&ndash;noise conditions and about 150,000 fitted forests: row and depth randomization are not interchangeable (curves differ in 69% of conditions), and on hidden-pattern data feature subsampling beats bagging by 29.7% vs. 1.5% on a matched control (95% CI for the difference 26.6&ndash;28.7), with a bias&ndash;variance decomposition tracing the gain mainly to lower squared bias.</li>
+          </ul></div></li>
+        <li><span class="year">Summer 2023</span><div>
           <p class="pub-title">Improved Critical Drift Estimates for the Frog Model on Trees</p>
-          <p class="meta">Polymath Jr., collaborative research program for undergraduates</p>
-          <ul class="bul"><li>Helped simplify the numerical computation of the frog-star model, a non-recursive, Poisson-distributed variant of the frog model.</li><li>Published in <em>Electronic Communications in Probability</em> (2024); presented at the Joint Mathematics Meetings, January 2024.</li></ul></div></li>
-        <li><span class="year">2021</span><div>
+          <p class="meta">Volunteer research assistant, Polymath Jr. (collaborative research program for undergraduates)</p>
+          <ul class="bul">
+            <li>Wrote simulation code for the frog model on trees and used it to estimate the empirical distribution of parent-node visits, as a check on the frog-star model computations.</li>
+            <li>Simplified the numerical computation of the frog-star model, a non-recursive, Poisson-distributed variant of the frog model.</li>
+            <li>Published in <em>Electronic Communications in Probability</em> (2024); presented at the Joint Mathematics Meetings, January 2024.</li>
+          </ul></div></li>
+        <li><span class="year">Summer 2021</span><div>
           <p class="pub-title">Distributional Welfare Effects of Inflation under an Endogenous Search Model</p>
           <p class="meta">Research assistant to Van Nguyen (now Assistant Professor of Economics, Lawrence University)</p>
-          <ul class="bul"><li>Modeled the distributional welfare effects of inflation on heterogeneous agents within an endogenous search framework, and applied numerical methods to approximate the equilibrium.</li></ul></div></li>
+          <ul class="bul">
+            <li>Formulated a heterogeneous-agent model with endogenous search; its equilibrium conditions form a high-dimensional system of coupled nonlinear equations, including ODEs.</li>
+            <li>Solved the equilibrium with Newton-type solvers (Newton&ndash;Raphson, Newton&ndash;Krylov), enabling welfare comparisons across agent types.</li>
+          </ul></div></li>
       </ul>
     </div>
   </section>
@@ -161,8 +213,9 @@
       <ul class="rows">
         <li><span class="year">Aug 2024 &ndash; present</span><div>
           <p class="pub-title">Graduate Teaching Assistant, Department of Statistics, UW&ndash;Madison</p>
-          <ul class="bul"><li><strong>STAT 340</strong> Data Science Modeling II (Fall 2026): R, Monte Carlo simulation, Bayesian inference, linear and logistic regression, bootstrap resampling, cross-validation, reproducible analysis.</li>
-          <li><strong>STAT 371</strong> Introductory Applied Statistics for the Life Sciences (Fall 2024 &ndash; Spring 2026): R, exploratory data analysis, probability distributions, confidence intervals, hypothesis testing, experimental design, ANOVA, linear regression.</li></ul></div></li>
+          <ul class="bul"><li>Lead 3 discussion sections per semester (75 students): review lecture topics and walk students through writing the R code for them, and help them check whether their statistical reasoning holds up.</li>
+          <li><strong>STAT 340</strong> Data Science Modeling II (Fall 2026): Monte Carlo simulation, hypothesis testing, bootstrap, linear and logistic regression, cross-validation.</li>
+          <li><strong>STAT 371</strong> Applied Statistics for the Life Sciences (Fall 2024 &ndash; Spring 2026): exploratory data analysis, probability, confidence intervals, sample size, two-sample inference (t-tests), ANOVA, experimental design, linear regression.</li></ul></div></li>
         <li><span class="year">Jan 2021 &ndash; May 2024</span><div>
           <p class="pub-title">Grader, Department of Mathematics, University of Kansas</p>
           <p class="meta">MATH 500 Real Analysis, 558 Introductory Modern Algebra, 590 Advanced Linear Algebra; MATH 104 Precalculus, 125/126/127 Calculus I&ndash;III, 220 Applied Differential Equations, 290 Elementary Linear Algebra</p></div></li>
@@ -192,12 +245,12 @@
   <section id="contact" class="section alt">
     <div class="container reveal">
       <h2>Contact</h2>
-      <p>Open to collaboration, research discussions, and opportunities. The best way to reach me is by email.</p>
+      <p>Open to full-time roles in statistics and data science starting January 2027, and to research collaboration. The best way to reach me is by email.</p>
       <ul class="contact-list">
         <li>
           <strong>Email</strong>
           <span class="email-row">
-            <a id="email-link" href="mailto:qle7@wisc.edu">qle7@wisc.edu</a>
+            <a id="email-link" href="mailto:quocvietlework@gmail.com">quocvietlework@gmail.com</a>
             <button class="copy-btn" id="copy-email" type="button">Copy</button>
             <span class="sr-only" id="copy-status" role="status" aria-live="polite"></span>
           </span>
