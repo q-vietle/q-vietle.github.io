@@ -33,9 +33,18 @@
 </head>
 <body>
 
-<div class="page">
-<p><a href="../../index.html">Quoc Viet Le</a></p>
-<main>
+<nav class="top" aria-label="Pages">
+  <div class="page">
+    <a class="brand" href="../../"><strong>Quoc Viet</strong> Le</a>
+    <ul>
+      <li><a href="../../">About</a></li>
+      <li><a href="../../research/">Research</a></li>
+      <li><a href="../" aria-current="page">Projects</a></li>
+      <li><a href="../../resume.pdf">Resume</a></li>
+    </ul>
+  </div>
+</nav>
+<main class="page">
 <h1>Should an investor buy this Dallas apartment building?</h1>
 <p><strong>Not at the asking price of $38.0 million.</strong> Rents in Dallas are forecast to stay flat over the next year, so the income does not support that price. I would offer at most <strong>$28.4 million</strong>, the highest price with a 75% chance of a 10% return a year.</p>
 <ul class="facts">
@@ -80,7 +89,6 @@
 <details><summary>Assumptions behind the calculator</summary>
 <p>The buyer holds the building for five years. Rents follow my forecast for Dallas. Operating costs and a yearly reserve of $300 per unit grow 3% a year. The loan costs 6.75% and is repaid over 30 years. Buying costs 1.5% of the price and selling costs 2%. The lender requires income of at least 1.25 times the loan payments in every year. The sale price is year 6 income divided by the exit cap. This is an illustration, not investment advice.</p></details>
 </main>
-</div>
 
 <script>
 function valueDeal({rent,occ,expenses,cap,hurdle,price}){

@@ -1,4 +1,4 @@
-"""Draw the figures on the home page and put them into index.html.
+"""Draw the figures of the site and put them into the pages.
 
 Run after a project's results change:  python tools/figures.py
 The numbers are in tools/figures.json, with the file in each project that they come from.
@@ -132,11 +132,73 @@ def districts(d):
     return svg(h + top, d["alt"], out)
 
 
-DRAW = {"hcmc": districts, "readmission": readmission, "email": intervals, "var": var, "dallas": lines, "dirichlet": dots}
+def months(d):
+    """Median signed error by month with intervals."""
+    x0, x1, top, base = 34, W - 34, 40, 190
+    rows = d["rows"]
+    x = lambda i: x0 + 14 + i / (len(rows) - 1) * (x1 - x0 - 14)
+    y = lambda v: base - 34 - v / 9 * (base - 34 - top)
+    out = [text(0, 15, d["title"], "b")]
+    for t in d["ticks"]:
+        out += [line(x0, y(t), W - 4, y(t)), text(x0 - 6, y(t) + 4, f"{t}%", "m", "end")]
+    for i, (month, mid, low, high) in enumerate(rows):
+        out.append(f'<line x1="{x(i):.1f}" y1="{y(low):.1f}" x2="{x(i):.1f}" y2="{y(high):.1f}" class="lblue" stroke-width="2.2"/>')
+        if month in d["labels"]:
+            out.append(text(x(i), base + 18, d["labels"][month], "m", "middle"))
+    out.append(path([(x(i), y(r[1])) for i, r in enumerate(rows)], "lblue"))
+    out += [f'<circle cx="{x(i):.1f}" cy="{y(r[1]):.1f}" r="4.6" class="blue"/>' for i, r in enumerate(rows)]
+    return svg(base + 24, d["alt"], out)
+
+
+def pairs(d):
+    """Two intervals per row: the same accounts and different accounts."""
+    x0, x1 = 142, W - 10
+    low, high = d["range"]
+    x = lambda v: x0 + (v - low) / (high - low) * (x1 - x0)
+    bottom = 62 + 46 * len(d["rows"]) - 10
+    out = [text(0, 15, d["title"], "b"), line(x(0), 48, x(0), bottom)]
+    for i, (name, cls) in enumerate(zip(d["groups"], ("blue", "signal"))):
+        out += [f'<circle cx="{6 + 130 * i}" cy="35" r="5" class="{cls}"/>', text(17 + 130 * i, 39, name)]
+    for t in d["ticks"]:
+        out.append(text(x(t), bottom + 18, f"{t:g}".replace("-", "−") if t else "0", "m", "middle"))
+    for i, (name, *groups) in enumerate(d["rows"]):
+        out.append(text(x0 - 12, 80 + 46 * i, name, "", "end"))
+        for (mid, lo, hi), cls, dy in zip(groups, ("blue", "signal"), (68, 84)):
+            y = dy + 46 * i
+            out += [f'<line x1="{x(lo):.1f}" y1="{y}" x2="{x(hi):.1f}" y2="{y}" class="l{cls}" stroke-width="2.4"/>', f'<circle cx="{x(mid):.1f}" cy="{y}" r="5" class="{cls}"/>']
+    return svg(bottom + 26, d["alt"], out)
+
+
+def shares(d):
+    """Points earned on answered items and estimated for blank ones."""
+    out, x0, scale = [text(0, 15, d["title"], "b")], 118, (W - 118 - 168) / 80
+    for i, (name, answered, blank) in enumerate(d["rows"]):
+        y = 38 + 78 * i
+        out += [text(x0 - 10, y + 32, name, "", "end"), rect(x0, y, scale * answered, 24, "blue"), text(x0 + scale * answered + 7, y + 17, f"{answered:.0f}%", "b"),
+                rect(x0, y + 28, scale * blank, 24, "signal"), text(x0 + scale * blank + 7, y + 45, f"{blank:.0f}%", "b"),
+                text(x0 + scale * answered + 40, y + 17, "answered", "m"), text(x0 + scale * blank + 40, y + 45, "left blank, estimated", "m")]
+    return svg(38 + 78 * len(d["rows"]) - 20, d["alt"], out)
+
+
+def athletes(d):
+    x0, top, base = 24, 34, 186
+    step = (W - x0) / d["n"]
+    y = lambda v: base - v / 13 * (base - top)
+    out = [text(0, 15, d["title"], "b")]
+    for t in (0, 5, 10):
+        out += [line(x0, y(t), W, y(t)), text(x0 - 6, y(t) + 4, t, "m", "end")]
+    out += [rect(x0 + step * i + 1, y(v), step - 2, base - y(v), "signal" if i == 0 else "blue") for i, v in enumerate(d["rows"])]
+    out += [text(x0 + step * 1.4, y(13) + 12, "13 of the 47 injuries", ""), text(x0 + step * 32, y(0) - 10, "35 players without an injury", "m", "middle")]
+    return svg(base + 8, d["alt"], out)
+
+
+DRAW = {"hcmc": districts, "readmission": readmission, "email": intervals, "var": var, "dallas": lines, "dirichlet": dots,
+        "king": months, "vaccine": pairs, "scoring": shares, "athletes": athletes}
 
 if __name__ == "__main__":
-    page = (ROOT / "index.html").read_text(encoding="utf-8")
-    for name, draw in DRAW.items():
-        page, n = re.subn(rf"(<!-- figure:{name} -->).*?(<!-- /figure -->)", lambda m: m[1] + draw(DATA[name]) + m[2], page, flags=re.S)
-        print(f"{name}: {n} placed")
-    (ROOT / "index.html").write_text(page, encoding="utf-8", newline="\n")
+    for file in ("research/index.html", "projects/index.html"):
+        page = (ROOT / file).read_text(encoding="utf-8")
+        for name in re.findall(r"<!-- figure:(\w+) -->", page):
+            page = re.sub(rf"(<!-- figure:{name} -->).*?(<!-- /figure -->)", lambda m: m[1] + DRAW[name](DATA[name]) + m[2], page, flags=re.S)
+            print(file, name)
+        (ROOT / file).write_text(page, encoding="utf-8", newline="\n")
