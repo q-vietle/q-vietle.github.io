@@ -101,20 +101,23 @@ def lines(d):
     return svg(base + 24, d["alt"], out)
 
 
-def dots(d):
-    """Change in log loss against a default forest, one row per dataset."""
-    x0, x1, step = 104, W - 14, 17
+def tries(d):
+    """Change in log loss against a default forest, by the number of settings tried."""
+    x0, x1, top, base = 46, W - 8, 34, 238
     low, high = d["range"]
-    x = lambda v: x0 + (v - low) / (high - low) * (x1 - x0)
-    top, base = 34, 34 + step * len(d["rows"])
-    out = [text(0, 15, d["title"], "b"), line(x(0), top - 4, x(0), base)]
-    for i, (name, weights, tuned) in enumerate(d["rows"]):
-        y = top + step * i + 7
-        out += [text(x0 - 10, y + 4, name, "m", "end"), line(x(min(weights, tuned)), y, x(max(weights, tuned)), y),
-                f'<circle cx="{x(tuned):.1f}" cy="{y}" r="4.8" class="pale"/>', f'<circle cx="{x(weights):.1f}" cy="{y}" r="4.8" class="blue"/>']
+    x = lambda k: x0 + (k - 1) / 23 * (x1 - x0)
+    y = lambda v: base - (v - low) / (high - low) * (base - top)
+    out = [text(0, 15, d["title"], "b")]
     for t in d["ticks"]:
-        out.append(text(x(t), base + 18, f"{t}%" if t else "same loss", "m", "middle"))
-    return svg(base + 24, d["alt"], out)
+        out += [line(x0, y(t), x1, y(t)), text(x0 - 6, y(t) + 4, f"{t:+d}%".replace("-", "\u2212") if t else "0", "m", "end")]
+    for name, cls, note, (k, v) in (("random_search", "signal", "random forest, four parameters", (9, 2.4)), ("alpha", "blue", "Dirichlet weights, alpha only", (4, -16))):
+        points = [(x(i), y(c)) for i, c in d[name]]
+        out += [path(points, f"l{cls}")] + [f'<circle cx="{px:.1f}" cy="{py:.1f}" r="3.6" class="{cls}"/>' for px, py in points]
+        out += [f'<circle cx="{x(k) - 10:.1f}" cy="{y(v) - 4:.1f}" r="4" class="{cls}"/>', text(x(k), y(v), note, "")]
+    for k in (1, 4, 8, 12, 16, 20, 24):
+        out.append(text(x(k), base + 20, k, "m", "middle"))
+    out.append(text((x0 + x1) / 2, base + 40, "Settings tried", "m", "middle"))
+    return svg(base + 46, d["alt"], out)
 
 
 def districts(d):
@@ -192,7 +195,7 @@ def athletes(d):
     return svg(base + 8, d["alt"], out)
 
 
-DRAW = {"hcmc": districts, "readmission": readmission, "email": intervals, "var": var, "dallas": lines, "dirichlet": dots,
+DRAW = {"hcmc": districts, "readmission": readmission, "email": intervals, "var": var, "dallas": lines, "dirichlet": tries,
         "king": months, "vaccine": pairs, "scoring": shares, "athletes": athletes}
 
 if __name__ == "__main__":
