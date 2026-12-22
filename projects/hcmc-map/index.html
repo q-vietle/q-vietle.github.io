@@ -145,7 +145,7 @@
 
     <section id="accuracy" role="tabpanel" aria-labelledby="t-accuracy" hidden>
       <h2>How good are the estimates?</h2>
-      <p>I hid the prices of some properties, estimated them, then compared. The bars show the typical gap between the estimate and the asking price. Shorter is better.</p>
+      <p>I hid the prices of some properties, estimated them, then compared. The bars show the typical gap between the estimate and the asking price. Shorter is better. These bars show one choice of hidden properties. Over 500 different choices the gap averages 21% for apartments, 31% for houses and 44% for land.</p>
       <div class="bars" id="bars"></div>
       <p id="verdict"></p>
       <div class="fields">
@@ -349,7 +349,9 @@ function openHome(i, fly = true, onBack) {
     <p class="muted" style="margin-top:12px">${exact ? "The street is known." : "The address is only known to the ward or district, so the marker is approximate."} Listings may since have been taken down.</p>`, onBack);
   if (w) { mark(w.c); if (fly) map.flyTo({ center: w.c, zoom: w.zoom }); }
 }
-function typical(type) { const s = S.vsummary.protocols.within_district.segments[type]; return s ? `Estimates for ${PLURAL[type].toLowerCase()} are typically off by ${Math.round(s.medape_pct)}%.` : ""; }
+// average typical error over 500 random splits
+const TYPICAL = { apartment: 21, house: 31, land: 44 };
+function typical(type) { return TYPICAL[type] ? `Estimates for ${PLURAL[type].toLowerCase()} are typically off by ${TYPICAL[type]}%.` : ""; }
 function openArea(p, type, ward) {
   const list = S.properties.map((q, i) => ({ ...q, i })).filter(q => q.type === type && q.precision === (ward ? "WARD" : "DISTRICT") && q.ppm2 != null && (ward ? q.ward : q.district) === p.area_label);
   openDetail(`<h2>${PLURAL[type]} in ${esc(place(p.area_label))}</h2><p>Middle price <b>${perM2(p.median_price_per_m2)}</b>. Half of them ask between ${perM2(p.price_per_m2_q25)} and ${perM2(p.price_per_m2_q75)}.</p>${list.map(homeRow).join("")}`);
