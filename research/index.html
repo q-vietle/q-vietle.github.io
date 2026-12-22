@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Research | Quoc Viet Le</title>
-  <meta name="description" content="Research on random forests, Bayesian optimization and generative models, with publications and talks.">
+  <meta name="description" content="Research on random forests, Bayesian optimization and generative models, with papers, preprints and ongoing work.">
   <meta property="og:title" content="Research | Quoc Viet Le">
-  <meta property="og:description" content="Research on random forests, Bayesian optimization and generative models, with publications and talks.">
+  <meta property="og:description" content="Research on random forests, Bayesian optimization and generative models, with papers, preprints and ongoing work.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://q-vietle.github.io/research/">
   <link rel="canonical" href="https://q-vietle.github.io/research/">
@@ -32,14 +32,14 @@
   <h1>Research</h1>
   <p class="role">How to improve predictive models, and what generative models rest on</p>
 
-  <section class="category" aria-labelledby="projects"><h2 id="projects">Research projects</h2>
+  <section class="category" aria-labelledby="papers"><h2 id="papers">Papers and preprints</h2>
     <article class="study wide">
       <div>
-        <h3>Random forests with Dirichlet weights</h3>
-        <p class="meta">With Joonha Park, University of Kansas. 2023 to present.</p>
+        <h3>Improving the Predictive Performance of Bootstrap Aggregating by Dirichlet Resampling</h3>
+        <p class="meta"><u>Quoc Viet Le</u> and Joonha Park. Preprint, 2026.</p>
         <p>A random forest predicts with <a href="https://doi.org/10.1198/016214505000001230">a weighted average of the training data</a>, and most of its settings act by changing those weights. We set the weights directly. Each tree gives the training rows random weights from a Dirichlet distribution, and one number, alpha, decides how uneven they are.</p>
         <p>That makes the method simple to tune: try a few values of alpha, grow as many trees as time allows, and leave the other settings alone. On 15 public datasets this lowers log loss by 8% compared with a default random forest, the same gain as tuning the bootstrap settings of an ordinary forest. The exception is recognizing letters and digits, where the number of features tried at each split is worth tuning as well.</p>
-        <p class="links"><a href="https://arxiv.org/abs/2609.21454">Preprint</a><a href="https://github.com/q-vietle/dirichlet_forest">Python package</a></p>
+        <p class="links"><a href="https://arxiv.org/abs/2609.21454">arXiv:2609.21454</a><a href="https://github.com/q-vietle/dirichlet_forest">Python package</a></p>
       </div>
       <figure>
         <!-- figure:dirichlet --><svg viewBox="0 0 440 284" role="img" aria-label="Change in log loss against a default random forest, by the number of settings tried, averaged over 15 datasets. Six values of alpha lower it by 8 percent. A random search over four parameters of an ordinary forest is at minus 7 percent after 16 settings and minus 9 percent after 24."><text x="0.0" y="15.0" class="b" text-anchor="start">Change in log loss against a default random forest</text><line x1="46.0" y1="238.0" x2="432.0" y2="238.0" class="axis"/><text x="40.0" y="242.0" class="m" text-anchor="end">−20%</text><line x1="46.0" y1="200.2" x2="432.0" y2="200.2" class="axis"/><text x="40.0" y="204.2" class="m" text-anchor="end">−10%</text><line x1="46.0" y1="162.4" x2="432.0" y2="162.4" class="axis"/><text x="40.0" y="166.4" class="m" text-anchor="end">0</text><line x1="46.0" y1="124.7" x2="432.0" y2="124.7" class="axis"/><text x="40.0" y="128.7" class="m" text-anchor="end">+10%</text><line x1="46.0" y1="86.9" x2="432.0" y2="86.9" class="axis"/><text x="40.0" y="90.9" class="m" text-anchor="end">+20%</text><line x1="46.0" y1="49.1" x2="432.0" y2="49.1" class="axis"/><text x="40.0" y="53.1" class="m" text-anchor="end">+30%</text><polyline points="46.0,68.8 62.8,124.1 79.6,143.1 96.3,153.8 129.9,165.4 163.5,172.8 230.6,181.7 297.7,188.5 432.0,197.3" class="ln lsignal"/><circle cx="46.0" cy="68.8" r="3.6" class="signal"/><circle cx="62.8" cy="124.1" r="3.6" class="signal"/><circle cx="79.6" cy="143.1" r="3.6" class="signal"/><circle cx="96.3" cy="153.8" r="3.6" class="signal"/><circle cx="129.9" cy="165.4" r="3.6" class="signal"/><circle cx="163.5" cy="172.8" r="3.6" class="signal"/><circle cx="230.6" cy="181.7" r="3.6" class="signal"/><circle cx="297.7" cy="188.5" r="3.6" class="signal"/><circle cx="432.0" cy="197.3" r="3.6" class="signal"/><circle cx="170.3" cy="149.4" r="4" class="signal"/><text x="180.3" y="153.4" class="" text-anchor="start">random forest, four parameters</text><polyline points="46.0,42.5 62.8,146.5 79.6,175.7 96.3,185.0 129.9,191.0 163.5,193.0" class="ln lblue"/><circle cx="46.0" cy="42.5" r="3.6" class="blue"/><circle cx="62.8" cy="146.5" r="3.6" class="blue"/><circle cx="79.6" cy="175.7" r="3.6" class="blue"/><circle cx="96.3" cy="185.0" r="3.6" class="blue"/><circle cx="129.9" cy="191.0" r="3.6" class="blue"/><circle cx="163.5" cy="193.0" r="3.6" class="blue"/><circle cx="86.3" cy="218.9" r="4" class="blue"/><text x="96.3" y="222.9" class="" text-anchor="start">Dirichlet weights, alpha only</text><text x="46.0" y="258.0" class="m" text-anchor="middle">1</text><text x="96.3" y="258.0" class="m" text-anchor="middle">4</text><text x="163.5" y="258.0" class="m" text-anchor="middle">8</text><text x="230.6" y="258.0" class="m" text-anchor="middle">12</text><text x="297.7" y="258.0" class="m" text-anchor="middle">16</text><text x="364.9" y="258.0" class="m" text-anchor="middle">20</text><text x="432.0" y="258.0" class="m" text-anchor="middle">24</text><text x="239.0" y="278.0" class="m" text-anchor="middle">Settings tried</text></svg><!-- /figure -->
@@ -47,13 +47,22 @@
       </figure>
     </article>
     <article class="study">
+      <h3>Improved Critical Drift Estimates for the Frog Model on Trees</h3>
+      <p class="meta">Poly Mathews Jr., the joint pen name of 16 authors including <u>Viet Le</u>. <em>Electronic Communications in Probability</em> 29 (2024), article 41.</p>
+      <p>The frog model is a random process in which moving particles wake up the sleeping ones they meet. The paper improves the bounds on the drift at which infinitely many of them return to the root of the tree. I wrote simulations of the process and simplified a numerical computation behind the estimates.</p>
+      <p class="links"><a href="https://doi.org/10.1214/24-ECP606">Journal page</a><a href="https://arxiv.org/abs/2309.14443">arXiv:2309.14443</a></p>
+    </article>
+  </section>
+
+  <section class="category" aria-labelledby="ongoing"><h2 id="ongoing">Ongoing</h2>
+    <article class="study">
       <h3>How randomization improves ensemble learning</h3>
       <p class="meta">With Joonha Park, University of Kansas. Manuscript in preparation.</p>
       <p>A forest can be randomized through its rows, its features or the depth of its trees. The project compares what each choice does to the error of a single tree and to the error of the whole forest.</p>
     </article>
     <article class="study">
       <h3>Bayesian optimization with gradient information</h3>
-      <p class="meta">With Peter Chien, University of Wisconsin&ndash;Madison. Ongoing.</p>
+      <p class="meta">With Peter Chien, University of Wisconsin&ndash;Madison.</p>
       <p>Bayesian optimization usually sees only the value of the objective. This project adds its gradient, with the fitting of machine-learning interatomic potentials as the application.</p>
     </article>
     <article class="study">
@@ -61,18 +70,6 @@
       <p class="meta">Computer vision course project, fall 2026. Team of three, equal contribution.</p>
       <p>A drifting model generates a sample in one step. With a continuous condition, each condition occurs once in the data, and some normalizations of the drift then average over several valid answers. We explain why one normalization from the original method works and two others fail, with experiments on maze paths and image inpainting.</p>
     </article>
-    <article class="study">
-      <h3>The frog model on trees</h3>
-      <p class="meta">Polymath Jr., summer 2023.</p>
-      <p>I wrote simulations of a random process on trees and simplified a numerical computation that went into improved estimates of its critical drift.</p>
-    </article>
-  </section>
-
-  <section class="category" aria-labelledby="publications"><h2 id="publications">Publications</h2>
-    <table class="dated">
-      <tr><th scope="row">2026</th><td><strong>Improving the Predictive Performance of Bootstrap Aggregating by Dirichlet Resampling</strong><br><u>Quoc Viet Le</u> and Joonha Park. Preprint. <a href="https://arxiv.org/abs/2609.21454">arXiv:2609.21454</a></td></tr>
-      <tr><th scope="row">2024</th><td><strong>Improved Critical Drift Estimates for the Frog Model on Trees</strong><br>Polymath Jr. (group author; contributing author). <em>Electronic Communications in Probability</em>, 29, 1&ndash;14. <a href="https://doi.org/10.1214/24-ECP606">doi:10.1214/24-ECP606</a></td></tr>
-    </table>
   </section>
 </main>
 
