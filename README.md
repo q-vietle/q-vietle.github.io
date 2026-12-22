@@ -18,6 +18,7 @@ notes/                  # reading notes with interactive figures
   index.html            #   list of notes
   computer-vision/*.html #   "Computer vision" section: 16 short notes (Deep Learning ch. 6 and 9, AlexNet, ResNet)
   sql/*.html            #   "SQL" section: 14 short notes, widgets in js/sql.js (runs SQLite via sql.js from cdnjs)
+  graph-theory/*.html   #   "Graph theory" section: the graph Laplacian note, SVG figures in js/graph.js (writes its own EN / VI text)
   notes.css             #   article + widget styles
   js/i18n.js, i18n-vi.js #   EN / VI switch: prose is written twice (data-l="en"/"vi"), figure labels come from the dictionary
   js/viz.js             #   shared canvas/colour helpers; js/ffn.js, js/conv.js, js/cases.js = widgets per note

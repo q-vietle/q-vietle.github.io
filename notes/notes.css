@@ -372,3 +372,20 @@ html:not([data-lang="vi"]) [data-l="vi"], html[data-lang="vi"] [data-l="en"] { d
 .lang-switch button[aria-pressed="true"] { background: var(--accent); color: var(--accent-text); }
 .lang-switch button:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
 html[data-lang="vi"] .key::before { content: "Ý chính · "; }
+
+/* Graph theory notes: small labelled matrices and graph pictures */
+.mats { display: flex; flex-wrap: wrap; gap: 14px 28px; margin: 1rem 0 1.2rem; align-items: flex-start; }
+.mcap { margin: 0 0 4px; font-weight: 700; font-size: .85rem; color: var(--muted); }
+.mat { border-collapse: collapse; font-variant-numeric: tabular-nums; font-size: .92rem; }
+.mat th, .mat td { padding: 3px 9px; text-align: center; }
+.mat thead th, .mat tbody th { color: var(--muted); font-weight: 600; font-size: .78rem; }
+.mat tbody th { text-align: right; padding-right: 12px; }
+.mat tbody td:nth-child(2) { border-left: 2px solid var(--text); }
+.mat tbody td:last-child { border-right: 2px solid var(--text); }
+.mat.nob tbody td:nth-child(2), .mat.nob tbody td:last-child { border: 0; }
+.mat td.hl { background: color-mix(in srgb, var(--accent) 16%, transparent); border-radius: 4px; font-weight: 700; }
+.gsvg { display: block; width: 100%; max-width: 560px; margin: 0 auto; height: auto; border-radius: 8px; background: var(--viz-bg); }
+.viz .seg.pre, .viz .seg.eig { max-width: 100%; }
+table.glossary { border-collapse: collapse; width: 100%; font-size: .94rem; }
+table.glossary th, table.glossary td { text-align: left; vertical-align: top; padding: 6px 10px; border-bottom: 1px solid var(--border); }
+table.glossary th { white-space: nowrap; font-weight: 700; width: 1%; }
