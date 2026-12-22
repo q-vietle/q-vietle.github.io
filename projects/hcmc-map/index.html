@@ -3,139 +3,188 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>HCMC Real Estate Price Map | Quoc Viet Le</title>
-<meta name="description" content="Interactive price map of Ho Chi Minh City land, houses and apartments: asking prices with links to their source listings, model estimates and held-out evaluation.">
-<meta name="theme-color" content="#0a4560">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232563eb'/%3E%3Ctext x='32' y='42' font-family='Georgia,serif' font-size='28' font-weight='700' text-anchor='middle' fill='white'%3EQL%3C/text%3E%3C/svg%3E">
+<title>Ho Chi Minh City home prices | Quoc Viet Le</title>
+<meta name="description" content="Search asking prices for homes and land in Ho Chi Minh City, check whether a price is fair, and see how accurate the estimates are.">
+<meta property="og:title" content="Ho Chi Minh City home prices">
+<meta property="og:description" content="Search asking prices, check whether a price is fair, and see how accurate the estimates are.">
+<meta property="og:image" content="https://q-vietle.github.io/projects/hcmc-map/preview.jpg">
+<meta name="theme-color" content="#1a4f8b">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231a4f8b'/%3E%3Ctext x='32' y='42' font-family='Georgia,serif' font-size='28' font-weight='700' text-anchor='middle' fill='white'%3EQL%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.css">
 <script src="https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
 <style>
-  html, body { margin: 0; height: 100%; font-family: -apple-system, "Segoe UI", Roboto, Arial, sans-serif; color: #1a1a1a; }
+  :root { --ink: #1d1f23; --muted: #5c626b; --line: #dfe3e8; --accent: #1a4f8b; --soft: #f3f6f9; }
   * { box-sizing: border-box; }
-  #map { position: absolute; inset: 0; }
-  a { color: #1a5fd1; }
+  html, body { margin: 0; height: 100%; }
+  body { display: flex; color: var(--ink); font: 15px/1.5 -apple-system, "Segoe UI", Roboto, Arial, sans-serif; }
+  a { color: var(--accent); }
+  button, select, input { font: inherit; color: inherit; }
+  :is(a, button, select, input, summary):focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .sr { position: absolute; opacity: 0; width: 1px; height: 1px; }
+  .chips label:has(input:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
+  [hidden] { display: none !important; }
 
-  .panel { position: absolute; z-index: 1; background: rgba(255,255,255,.97); border-radius: 10px; box-shadow: 0 1px 8px rgba(0,0,0,.22); padding: 12px 14px; font-size: 13px; }
-  #controls { top: 12px; left: 12px; width: 250px; max-height: calc(100vh - 24px); overflow-y: auto; }
-  #controls h1 { font-size: 15px; margin: 0 0 2px; }
-  #controls .by { font-size: 11.5px; color: #666; margin: 0 0 8px; }
-  #controls label.block { display: block; margin-top: 10px; font-weight: 600; }
-  #controls select { margin-top: 4px; width: 100%; font-size: 13px; padding: 4px; }
-  #controls h3 { font-size: 11px; margin: 12px 0 2px; color: #555; text-transform: uppercase; letter-spacing: .03em; }
-  .toggle-row { display: flex; align-items: center; gap: 6px; margin-top: 6px; }
-  .toggle-row label { display: flex; align-items: center; cursor: pointer; }
-  .swatch { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 6px; flex: none; }
-  .note { margin-top: 10px; padding: 8px; border-radius: 6px; font-size: 11.5px; line-height: 1.45; background: #e8f0fe; color: #1a3a6b; }
-  .fine { margin-top: 8px; font-size: 10.5px; color: #777; line-height: 1.4; }
+  #panel { width: 420px; flex: none; display: flex; flex-direction: column; height: 100%; border-right: 1px solid var(--line); background: #fff; }
+  #map { flex: 1; position: relative; }
+  .top { padding: 16px 20px 0; border-bottom: 1px solid var(--line); }
+  .top-row { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+  h1 { font-size: 18.5px; line-height: 1.25; margin: 0; }
+  .by { margin: 2px 0 12px; color: var(--muted); font-size: 13.5px; }
+  .money { display: flex; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; flex: none; }
+  .money button { border: 0; background: #fff; padding: 3px 9px; font-size: 13px; cursor: pointer; }
+  .money button[aria-pressed="true"] { background: var(--accent); color: #fff; }
+  .tabs { display: flex; gap: 4px; }
+  .tabs button { flex: 1; border: 0; background: none; padding: 9px 2px; font-size: 14px; color: var(--muted); cursor: pointer; border-bottom: 3px solid transparent; white-space: nowrap; }
+  .tabs button[aria-selected="true"] { color: var(--accent); font-weight: 600; border-color: var(--accent); }
+  .body { flex: 1; overflow-y: auto; padding: 16px 20px 28px; }
+  h2 { font-size: 17px; margin: 0 0 6px; }
+  h3 { font-size: 15px; margin: 20px 0 4px; }
+  p { margin: 0 0 10px; }
+  .muted { color: var(--muted); font-size: 13.5px; }
 
-  #legend { bottom: 24px; left: 274px; width: 230px; max-height: 45vh; overflow-y: auto; }
-  #legend h2 { font-size: 11px; margin: 0 0 6px; text-transform: uppercase; letter-spacing: .03em; color: #555; }
-  .legend-row { font-size: 11px; color: #444; margin-top: 5px; line-height: 1.35; }
+  .btn { border: 1px solid var(--accent); background: var(--accent); color: #fff; border-radius: 6px; padding: 8px 14px; font-weight: 600; cursor: pointer; }
+  .btn.plain { background: #fff; color: var(--accent); }
+  .link { border: 0; background: none; padding: 0; color: var(--accent); cursor: pointer; text-decoration: underline; }
+  .chips { display: flex; gap: 6px; margin: 12px 0; }
+  .chips label { flex: 1; display: flex; align-items: center; justify-content: center; gap: 6px; border: 1px solid var(--line); border-radius: 6px; padding: 6px 4px; font-size: 14px; cursor: pointer; }
+  .chips label:has(input:checked) { border-color: var(--accent); background: var(--soft); }
+  .dot { width: 10px; height: 10px; border-radius: 50%; flex: none; display: inline-block; }
+  .fields { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
+  .fields label { font-size: 13.5px; color: var(--muted); display: block; }
+  .fields select, .fields input { width: 100%; margin-top: 3px; padding: 7px 8px; border: 1px solid #b9c1ca; border-radius: 6px; background: #fff; color: var(--ink); }
+  .wide { grid-column: 1 / -1; }
 
-  #flow { top: 12px; right: 12px; width: 350px; max-height: calc(100vh - 24px); display: flex; flex-direction: column; overflow: hidden; }
-  #flow-body { overflow-y: auto; flex: 1; }
-  #flow h2 { font-size: 14px; margin: 0 0 4px; }
-  #flow h3 { font-size: 11.5px; margin: 12px 0 4px; color: #444; text-transform: uppercase; letter-spacing: .03em; }
-  .muted { color: #777; font-size: 12px; line-height: 1.5; }
-  .prop-card { border-bottom: 1px solid #eee; padding: 9px 2px; }
-  .prop-head { font-weight: 600; font-size: 12.5px; margin-bottom: 4px; }
-  .listing-row { display: flex; flex-wrap: wrap; gap: 2px 8px; font-size: 12px; padding: 2px 0; align-items: baseline; }
-  .listing-row .src { color: #1a3a6b; font-weight: 600; min-width: 74px; }
-  .est { margin-top: 5px; padding: 6px 8px; border-radius: 6px; background: #f2f7ff; border: 1px solid #d8e6ff; font-size: 12px; }
-  .est b { color: #1a3a6b; }
-  .back-btn { background: none; border: 1px solid #ccc; border-radius: 6px; padding: 4px 10px; font-size: 12px; cursor: pointer; margin-bottom: 8px; }
-  .case { border-bottom: 1px solid #eee; padding: 6px 2px; font-size: 12px; line-height: 1.5; }
-  .stat { display: flex; justify-content: space-between; font-size: 12.5px; padding: 2px 0; }
-  .stat span:first-child { color: #555; }
-  .stat span:last-child { font-weight: 600; }
-  .popup { font-size: 12px; line-height: 1.5; max-width: 230px; }
-  .popup .price { font-size: 15px; font-weight: 700; }
-  .popup .caveat { font-size: 11px; color: #a33; margin-top: 3px; }
-  #status { top: 12px; left: 50%; transform: translateX(-50%); z-index: 2; display: none; }
-  #legend-btn { display: none; }
+  .home { display: block; width: 100%; text-align: left; border: 0; border-top: 1px solid var(--line); background: none; padding: 11px 0; cursor: pointer; }
+  .home:hover .home-price { color: var(--accent); }
+  .home-price { font-weight: 600; }
+  .home-line { display: flex; justify-content: space-between; gap: 10px; }
+  .tag { font-size: 13px; white-space: nowrap; }
+  .low { color: #1b6e3c; } .high { color: #a3341f; }
 
-  @media (max-width: 760px) {
-    #controls { width: calc(100% - 24px); max-height: 46vh; }
-    #flow { left: 12px; right: 12px; width: auto; top: 56vh; bottom: 12px; max-height: none; }
-    #legend { display: none; }
-    #legend.open { display: block; position: fixed; top: 8vh; left: 12px; right: 12px; bottom: auto; width: auto; z-index: 5; }
-    #legend-btn { display: inline-block; margin-top: 10px; width: 100%; }
+  .big { font-size: 25px; font-weight: 700; line-height: 1.2; }
+  .box { background: var(--soft); border-radius: 8px; padding: 14px 16px; margin: 12px 0; }
+  .box p:last-child { margin: 0; }
+  .range { position: relative; height: 8px; border-radius: 4px; background: #d5dee8; margin: 30px 6px 26px; }
+  .range .mid { position: absolute; top: 0; bottom: 0; background: var(--accent); border-radius: 4px; }
+  .range i { position: absolute; top: -5px; width: 4px; height: 18px; margin-left: -2px; background: var(--ink); border-radius: 2px; }
+  .range span { position: absolute; font-size: 12.5px; white-space: nowrap; transform: translateX(-50%); }
+  .range .up { top: -25px; font-weight: 600; } .range .down { top: 14px; color: var(--muted); }
+  .src { display: flex; justify-content: space-between; gap: 10px; padding: 7px 0; border-top: 1px solid var(--line); font-size: 14px; }
+  .bars { margin: 14px 0; }
+  .bar { display: grid; grid-template-columns: 84px 1fr 44px; gap: 8px; align-items: center; margin: 7px 0; font-size: 14px; }
+  .bar div { background: #e4eaf0; height: 12px; border-radius: 3px; overflow: hidden; } .bar div i { display: block; height: 100%; background: var(--accent); }
+  .bar b { text-align: right; }
+  ol.steps { margin: 0; padding-left: 20px; } ol.steps li { margin-bottom: 7px; }
+  details { border-top: 1px solid var(--line); padding: 10px 0; margin-top: 14px; } summary { cursor: pointer; font-weight: 600; font-size: 14px; }
+  .layer { display: flex; align-items: center; gap: 8px; margin-top: 7px; font-size: 14px; cursor: pointer; }
+  .scale { height: 9px; border-radius: 3px; margin-top: 3px; } .ends { display: flex; justify-content: space-between; font-size: 12.5px; color: var(--muted); }
+  .popup { font-size: 13.5px; line-height: 1.45; } .popup b { font-size: 15px; }
+  #status { position: absolute; z-index: 3; top: 12px; left: 50%; transform: translateX(-50%); background: #fff; padding: 8px 14px; border-radius: 6px; box-shadow: 0 1px 8px rgba(0,0,0,.25); }
+
+  @media (max-width: 800px) {
+    body { flex-direction: column-reverse; }
+    #panel { width: 100%; height: 58%; border-right: 0; border-top: 1px solid var(--line); }
+    #map { flex: none; height: 42%; }
+    .top { padding: 10px 16px 0; } .by { display: none; } h1 { font-size: 17px; margin-bottom: 4px; }
+    .body { padding: 14px 16px 24px; }
   }
 </style>
 </head>
 <body>
 
-<div id="map" role="application" aria-label="Ho Chi Minh City price map"></div>
-<div id="status" class="panel" role="status" aria-live="polite"></div>
-
-<div id="controls" class="panel">
-  <h1>HCMC Real Estate Price Map</h1>
-  <p class="by">Land, houses and apartments in Ho Chi Minh City</p>
-
-  <label class="block" for="mode">View</label>
-  <select id="mode">
-    <option value="market">Asking prices and estimates</option>
-    <option value="verification">Model accuracy (held-out test)</option>
-  </select>
-
-  <div id="market-controls">
-    <h3>Property type</h3>
-    <div class="toggle-row"><input type="checkbox" id="t-land" checked><label for="t-land"><span class="swatch" style="background:#e53935"></span>Land</label></div>
-    <div class="toggle-row"><input type="checkbox" id="t-house" checked><label for="t-house"><span class="swatch" style="background:#43a047"></span>House</label></div>
-    <div class="toggle-row"><input type="checkbox" id="t-apartment" checked><label for="t-apartment"><span class="swatch" style="background:#1e88e5"></span>Apartment</label></div>
+<aside id="panel">
+  <div class="top">
+    <div class="top-row">
+      <h1>Ho Chi Minh City home prices</h1>
+      <div class="money" role="group" aria-label="Currency">
+        <button type="button" id="usd" aria-pressed="true">USD</button><button type="button" id="vnd" aria-pressed="false">VND</button>
+      </div>
+    </div>
+    <p class="by">Built by <a href="../../index.html">Quoc Viet Le</a></p>
+    <div class="tabs" role="tablist">
+      <button type="button" role="tab" id="t-explore" aria-controls="explore">Explore</button>
+      <button type="button" role="tab" id="t-check" aria-controls="check">Price check</button>
+      <button type="button" role="tab" id="t-accuracy" aria-controls="accuracy">Accuracy</button>
+      <button type="button" role="tab" id="t-about" aria-controls="about">About</button>
+    </div>
   </div>
 
-  <div id="verification-controls" hidden>
-    <label class="block" for="protocol">Test</label>
-    <select id="protocol">
-      <option value="within_district">Within district (local data available)</option>
-      <option value="district_holdout">Unseen district (no local data)</option>
-    </select>
-    <label class="block" for="vtype">Property type</label>
-    <select id="vtype">
-      <option value="land">Land</option>
-      <option value="house">House</option>
-      <option value="apartment">Apartment</option>
-    </select>
-    <div id="vsummary" style="font-size:11.5px; line-height:1.5; margin-top:8px;"></div>
+  <div class="body" id="body">
+    <section id="detail" hidden></section>
+
+    <section id="explore" role="tabpanel" aria-labelledby="t-explore">
+      <p>Asking prices for homes and land, each compared with an estimate from similar properties nearby.</p>
+      <button type="button" class="btn plain" id="example">Show me an example</button>
+      <div class="chips" id="types"></div>
+      <div class="fields">
+        <label>District<select id="f-district"></select></label>
+        <label>Budget<select id="f-budget"></select></label>
+      </div>
+      <p class="muted" id="count" aria-live="polite"></p>
+      <div id="list"></div>
+      <button type="button" class="btn plain" id="more" hidden>Show more</button>
+      <details><summary>Map key and extra layers</summary>
+        <p class="muted" style="margin-top:8px">A dot is one property on a known street. A pin is the middle price of a ward or district, placed roughly. Darker means a higher price per m². Choose a single type to also see the general price level as a soft colour.</p>
+        <div id="scales"></div>
+        <div id="layers"></div>
+      </details>
+    </section>
+
+    <section id="check" role="tabpanel" aria-labelledby="t-check" hidden>
+      <h2>Is this price fair?</h2>
+      <p>Describe a property and compare its price with similar listings in the same district.</p>
+      <form id="check-form" class="fields">
+        <label>Type<select id="c-type"><option value="apartment">Apartment</option><option value="house">House</option><option value="land">Land</option></select></label>
+        <label>District<select id="c-district"></select></label>
+        <label>Size (m²)<input id="c-area" type="number" min="10" max="20000" step="any" value="70" required></label>
+        <label><span id="c-price-label">Asking price</span><input id="c-price" type="number" min="0" step="any" placeholder="Optional"></label>
+        <button class="btn wide">Check the price</button>
+      </form>
+      <div id="check-result" aria-live="polite"></div>
+    </section>
+
+    <section id="accuracy" role="tabpanel" aria-labelledby="t-accuracy" hidden>
+      <h2>How good are the estimates?</h2>
+      <p>I hid the prices of some properties, estimated them, then compared. The bars show the typical gap between the estimate and the asking price. Shorter is better.</p>
+      <div class="bars" id="bars"></div>
+      <p id="verdict"></p>
+      <div class="fields">
+        <label class="wide">Test<select id="v-protocol"><option value="within_district">Other listings in the district are known</option><option value="district_holdout">Nothing in the district is known</option></select></label>
+        <label class="wide">Show on the map<select id="v-type"><option value="apartment">Apartments</option><option value="house">Houses</option><option value="land">Land</option></select></label>
+      </div>
+      <div class="scale" style="background:linear-gradient(to right,#1a9850,#fee08b,#d73027)"></div>
+      <div class="ends"><span>Exact</span><span>Off by 100% or more</span></div>
+      <p class="muted" style="margin-top:8px">Click a circle on the map to see each test. Grey means there was no estimate.</p>
+    </section>
+
+    <section id="about" role="tabpanel" aria-labelledby="t-about" hidden>
+      <h2>What this is</h2>
+      <p>Vietnamese listing sites repeat the same property, leave out details and use different formats. I built a system that turns them into one clean map with a price estimate for each property.</p>
+      <h3>How it works</h3>
+      <ol class="steps">
+        <li><b>Collect</b> public listings from three websites.</li>
+        <li><b>Read</b> each one with a language model that runs on my own computer, and check the result against fixed rules.</li>
+        <li><b>Merge</b> repeated listings into 1,025 separate properties.</li>
+        <li><b>Place</b> each property as precisely as its address allows, and no more precisely than that.</li>
+        <li><b>Estimate</b> its value from similar properties nearby.</li>
+        <li><b>Test</b> the estimates on prices the system never saw.</li>
+      </ol>
+      <h3>What to keep in mind</h3>
+      <p>These are asking prices collected over six days in September 2026, not final sale prices. Use the estimates as a rough guide for apartments; for land they are often far off. Reading listings is also imperfect: on 74 checked listings the price was right 92% of the time and the size 72%, using answers reviewed by an AI model rather than a person.</p>
+      <h3>Built with</h3>
+      <p>Python, PostgreSQL with PostGIS, a local language model (Qwen2.5), scikit-learn, 652 automated tests, and MapLibre for the map. <a href="https://github.com/q-vietle/hcmc-price-map" target="_blank" rel="noopener">See the code</a>.</p>
+      <h3>Contact</h3>
+      <p><a href="mailto:quocvietlework@gmail.com">quocvietlework@gmail.com</a> · <a href="../../index.html">Other projects</a></p>
+      <p class="muted">Dollar amounts use 26,000 VND per dollar. Please do not redistribute the data. Map © OpenStreetMap contributors, OpenFreeMap.</p>
+    </section>
   </div>
+</aside>
 
-  <h3>Context</h3>
-  <div class="toggle-row"><input type="checkbox" id="metro"><label for="metro"><span class="swatch" style="background:#8e24aa"></span>Metro Line 1 stations</label></div>
-  <div class="toggle-row"><input type="checkbox" id="a-school" data-cat="school"><label for="a-school"><span class="swatch" style="background:#ffb300"></span>Schools</label></div>
-  <div class="toggle-row"><input type="checkbox" id="a-hospital" data-cat="hospital"><label for="a-hospital"><span class="swatch" style="background:#616161"></span>Hospitals</label></div>
-  <div class="toggle-row"><input type="checkbox" id="a-market" data-cat="market"><label for="a-market"><span class="swatch" style="background:#bf360c"></span>Markets</label></div>
-  <div class="toggle-row"><input type="checkbox" id="a-park" data-cat="park"><label for="a-park"><span class="swatch" style="background:#00897b"></span>Parks</label></div>
-
-  <button type="button" class="back-btn" id="legend-btn">Show legend</button>
-  <div class="note" id="mode-note"></div>
-  <p class="fine">Asking prices from public listings, not completed transactions. Each price links to its source listing.
-    Data collection, processing and estimates © Quoc Viet Le; please do not redistribute the dataset.
-    Basemap © OpenStreetMap contributors, OpenFreeMap.</p>
-</div>
-
-<div id="legend" class="panel">
-  <div id="legend-market">
-    <h2>Price per m² (VND)</h2>
-    <div id="legend-scales"></div>
-    <div class="legend-row">● Dot: one property with a street-level location.</div>
-    <div class="legend-row">📍 Pin: median of a ward or district (approximate location).</div>
-    <div class="legend-row">Soft cloud: smoothed price level; faint where data is thin.</div>
-  </div>
-  <div id="legend-verification" hidden>
-    <h2>Estimate error vs asking price</h2>
-    <div style="height:10px;border-radius:3px;background:linear-gradient(to right,#1a9850,#fee08b,#d73027)"></div>
-    <div style="display:flex;justify-content:space-between;font-size:10.5px;color:#444;margin-top:2px"><span>0%</span><span>≥100%</span></div>
-    <div class="legend-row">Small dot: one test property. Large circle: test properties of a district with only ward/district-level locations (colour = median error).</div>
-    <div class="legend-row">Grey: no estimate or not scored.</div>
-  </div>
-</div>
-
-<div id="flow" class="panel"><div id="flow-body"></div></div>
+<div id="map" role="application" aria-label="Map of Ho Chi Minh City prices"><div id="status" role="status" hidden></div></div>
 
 <script>
-const TYPES = ["land", "house", "apartment"];
-const TYPE_LABEL = { land: "Land", house: "House", apartment: "Apartment" };
+const TYPES = ["apartment", "house", "land"];
+const LABEL = { land: "Land", house: "House", apartment: "Apartment" }, PLURAL = { land: "Land", house: "Houses", apartment: "Apartments" };
 const COLORS = {
   land: { swatch: "#e53935", stops: [[0, [255, 235, 238]], [.25, [239, 154, 154]], [.5, [229, 57, 53]], [.75, [183, 28, 28]], [1, [98, 10, 10]]] },
   house: { swatch: "#43a047", stops: [[0, [232, 245, 233]], [.25, [165, 214, 167]], [.5, [67, 160, 71]], [.75, [27, 94, 32]], [1, [10, 40, 12]]] },
@@ -146,28 +195,41 @@ const AMENITIES = [
   { key: "market", label: "Market", color: "#bf360c" }, { key: "park", label: "Park", color: "#00897b" },
 ];
 const SOURCE_LABEL = { mogi_vn: "mogi.vn", muaban_net: "muaban.net", homedy: "homedy.com" };
-const PROTOCOL_LABEL = { within_district: "Within district", district_holdout: "Unseen district" };
-const MODE_NOTE = {
-  market: "Click a dot or pin to see each property's asking price at every source that listed it (with a link to the listing) and the model's estimated value.",
-  verification: "The model estimated properties it had not seen, and the estimate is compared with their asking price. \"Unseen district\" hides a whole district from the model, a harder test.",
-};
-
-const map = new maplibregl.Map({ container: "map", style: "https://tiles.openfreemap.org/styles/liberty", center: [106.70, 10.78], zoom: 11 });
-map.addControl(new maplibregl.NavigationControl(), "top-right");
-
-let S = {}, popup = null;
+const VND_PER_USD = 26000, SIMILAR = 8;
 const $ = id => document.getElementById(id);
 const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-function vnd(v) { return v == null ? "n/a" : Math.round(v).toLocaleString("en-US"); }
-function short(v) { // 12,500,000 -> 12.5M ; 3,500,000,000 -> 3.5B
-  if (v == null) return "n/a";
-  if (v >= 1e9) return (v / 1e9).toFixed(v >= 1e10 ? 1 : 2).replace(/\.?0+$/, "") + "B";
-  if (v >= 1e6) return (v / 1e6).toFixed(v >= 1e8 ? 0 : 1).replace(/\.0$/, "") + "M";
-  return vnd(v);
-}
-function status(msg, err) { const el = $("status"); el.textContent = msg; el.style.display = msg ? "block" : "none"; el.style.background = err ? "#fdecea" : ""; }
-async function getJson(p) { const r = await fetch(p); if (!r.ok) throw new Error(p + ": HTTP " + r.status); return r.json(); }
+let S = {}, popup = null, currency = "usd", tab = "explore", shown = 20, back = null;
 
+// ---------- words and money ----------
+function money(v) {
+  if (v == null) return "n/a";
+  if (currency === "usd") { const d = v / VND_PER_USD; return "$" + (d >= 1e6 ? (d / 1e6).toFixed(2) + " million" : (d >= 1000 ? Math.round(d / (d >= 10000 ? 1000 : 10)) * (d >= 10000 ? 1000 : 10) : Math.round(d / 10) * 10).toLocaleString("en-US")); }
+  return v >= 1e9 ? +(v / 1e9).toFixed(v >= 1e10 ? 1 : 2) + " billion ₫" : +(v / 1e6).toFixed(v >= 1e8 ? 0 : 1) + " million ₫";
+}
+const perM2 = v => v == null ? "n/a" : money(v) + "/m²";
+const area = v => v == null ? "size unknown" : (+v.toFixed(v < 100 ? 1 : 0)).toLocaleString("en-US") + " m²";
+function place(label) { // "Phường 9, Quận 5" -> "Ward 9, District 5"
+  return String(label || "Unknown area").split(", ").map(s => s
+    .replace(/^Thành phố Thủ Đức$/, "Thủ Đức City").replace(/^Quận (\d+)$/, "District $1").replace(/^Phường (\d+)$/, "Ward $1")
+    .replace(/^((Quận|Huyện|Phường|Xã|Thị trấn) |[PQ]\.\s*)/, "")).join(", ");
+}
+// More than three times above or below the estimate: a stand-in price typed by the seller, or a bad estimate.
+const unlikely = p => !!(p.estimate && p.ppm2 && (p.ppm2 > 3 * p.estimate.ppm2 || p.ppm2 < p.estimate.ppm2 / 3));
+const pctOf = (a, b) => Math.round(100 * (a / b - 1));
+function compare(p) { // asking price against the estimate
+  if (!p.estimate || !p.ppm2) return "";
+  if (unlikely(p)) return "Price or estimate looks wrong";
+  const d = pctOf(p.ppm2, p.estimate.ppm2);
+  return Math.abs(d) < 10 ? "Close to the estimate" : `<span class="${d > 0 ? "high" : "low"}">${Math.abs(d)}% ${d > 0 ? "above" : "below"} the estimate</span>`;
+}
+const median = a => { const s = [...a].sort((x, y) => x - y), m = s.length >> 1; return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2; };
+function quantile(a, q) { const s = [...a].sort((x, y) => x - y), h = (s.length - 1) * q, i = Math.floor(h); return s[i] + (h - i) * ((s[i + 1] ?? s[i]) - s[i]); }
+
+// ---------- map ----------
+const map = new maplibregl.Map({ container: "map", style: "https://tiles.openfreemap.org/styles/liberty", center: [106.69, 10.79], zoom: 10.8 });
+map.addControl(new maplibregl.NavigationControl({ showCompass: false }), "top-right");
+function status(msg) { $("status").textContent = msg; $("status").hidden = !msg; }
+async function getJson(p) { const r = await fetch(p); if (!r.ok) throw new Error(p + ": HTTP " + r.status); return r.json(); }
 function rampColor(t, stops) {
   for (let i = 0; i < stops.length - 1; i++) {
     const [t0, c0] = stops[i], [t1, c1] = stops[i + 1];
@@ -201,222 +263,208 @@ function pinExpr(type, d) {
   for (let i = 1; i < PIN_STEPS; i++) e.push(d[0] + (i - .5) / (PIN_STEPS - 1) * (d[1] - d[0]), `pin-${type}-${i}`);
   return e;
 }
-
 function showPopup(e, html) {
-  map.getCanvas().style.cursor = "pointer";
-  if (popup) popup.remove();
-  popup = new maplibregl.Popup({ closeButton: false, closeOnClick: false }).setLngLat(e.lngLat).setHTML(html).addTo(map);
+  map.getCanvas().style.cursor = "pointer"; if (popup) popup.remove();
+  popup = new maplibregl.Popup({ closeButton: false, closeOnClick: false }).setLngLat(e.lngLat).setHTML(`<div class="popup">${html}</div>`).addTo(map);
 }
 function hidePopup() { map.getCanvas().style.cursor = ""; if (popup) { popup.remove(); popup = null; } }
-
-// ---------- market view ----------
-function marketLayers(type) { return [`cloud-${type}`, `district-${type}`, `ward-${type}`, `dot-${type}`]; }
+function vis(id, on) { if (map.getLayer(id)) map.setLayoutProperty(id, "visibility", on ? "visible" : "none"); }
 
 function addMarketLayers() {
+  const pin = { "icon-anchor": "bottom", "icon-size": .8, "icon-allow-overlap": true, "icon-ignore-placement": true };
+  for (const [name, fc] of [["district", S.district], ["ward", S.ward]]) fc.features.forEach(f => { f.properties.d = f.properties.area_label.split(", ").pop(); });
   TYPES.forEach(type => {
     const cfg = COLORS[type], only = fc => ({ type: "FeatureCollection", features: fc.features.filter(f => f.properties.property_type === type) });
-    const cloud = only(S.surface), district = only(S.district), ward = only(S.ward), dots = only(S.points);
     for (let i = 0; i < PIN_STEPS; i++) map.addImage(`pin-${type}-${i}`, pinImage(rampColor(i / (PIN_STEPS - 1), cfg.stops)), { pixelRatio: 2 });
-
+    const cloud = only(S.surface), lv = cloud.features.map(f => f.properties.smoothed_log_price_per_m2), lo = Math.min(...lv), hi = Math.max(...lv);
+    const cloudColor = ["interpolate", ["linear"], ["get", "smoothed_log_price_per_m2"]]; cfg.stops.forEach(([t, c]) => cloudColor.push(lo + t * (hi - lo), `rgb(${c})`));
     map.addSource(`cloud-${type}`, { type: "geojson", data: cloud });
-    const lv = cloud.features.map(f => f.properties.smoothed_log_price_per_m2);
-    const cloudColor = lv.length ? (() => { const lo = Math.min(...lv), hi = Math.max(...lv), e = ["interpolate", ["linear"], ["get", "smoothed_log_price_per_m2"]]; cfg.stops.forEach(([t, c]) => e.push(lo + t * (hi - lo), `rgb(${c})`)); return e; })() : cfg.swatch;
-    map.addLayer({ id: `cloud-${type}`, type: "circle", source: `cloud-${type}`, paint: {
-      "circle-radius": ["interpolate", ["linear"], ["zoom"], 10, 30, 14, 70, 17, 120], "circle-blur": 1.6,
-      "circle-color": cloudColor, "circle-opacity": ["interpolate", ["linear"], ["get", "confidence"], 0, .05, 1, .65] } });
-
-    const pin = { "icon-anchor": "bottom", "icon-size": .85, "icon-allow-overlap": true, "icon-ignore-placement": true };
-    map.addSource(`district-${type}`, { type: "geojson", data: district });
-    map.addLayer({ id: `district-${type}`, type: "symbol", source: `district-${type}`, layout: { ...pin, "icon-image": pinExpr(type, domain(S.district, type, "median_price_per_m2")) } });
-    map.addSource(`ward-${type}`, { type: "geojson", data: ward });
-    map.addLayer({ id: `ward-${type}`, type: "symbol", source: `ward-${type}`, layout: { ...pin, "icon-image": pinExpr(type, domain(S.ward, type, "median_price_per_m2")) } });
-    map.addSource(`dot-${type}`, { type: "geojson", data: dots });
-    map.addLayer({ id: `dot-${type}`, type: "circle", source: `dot-${type}`, paint: {
-      "circle-radius": 5.5, "circle-color": colorExpr(domain(S.points, type, "price_per_m2"), cfg.stops, "price_per_m2"),
-      "circle-opacity": .9, "circle-stroke-color": "#fff", "circle-stroke-width": 1 } });
-
-    [`district-${type}`, `ward-${type}`].forEach(id => {
-      map.on("mousemove", id, e => showPopup(e, areaPopup(e.features[0].properties)));
+    map.addLayer({ id: `cloud-${type}`, type: "circle", source: `cloud-${type}`, paint: { "circle-radius": ["interpolate", ["linear"], ["zoom"], 10, 30, 14, 70, 17, 120], "circle-blur": 1.6, "circle-color": cloudColor, "circle-opacity": ["interpolate", ["linear"], ["zoom"], 11.5, ["interpolate", ["linear"], ["get", "confidence"], 0, .04, 1, .5], 12.8, 0] } });
+    for (const [name, fc] of [["district", S.district], ["ward", S.ward]]) {
+      const id = `${name}-${type}`;
+      map.addSource(id, { type: "geojson", data: only(fc) });
+      map.addLayer({ id, type: "symbol", source: id, layout: { ...pin, "icon-image": pinExpr(type, domain(fc, type, "median_price_per_m2")) } });
+      map.on("mousemove", id, e => { const p = e.features[0].properties; showPopup(e, `${PLURAL[type]} in ${esc(place(p.area_label))}<br><b>${perM2(p.median_price_per_m2)}</b><br>Middle of ${p.n_properties} ${p.n_properties === 1 ? "property" : "properties"}. Click to list.`); });
       map.on("mouseleave", id, hidePopup);
-      map.on("click", id, e => selectArea(e.features[0].properties, type));
-    });
-    map.on("mousemove", `dot-${type}`, e => showPopup(e, dotPopup(e.features[0].properties)));
+      map.on("click", id, e => openArea(e.features[0].properties, type, name === "ward"));
+    }
+    map.addSource(`dot-${type}`, { type: "geojson", data: only(S.points) });
+    map.addLayer({ id: `dot-${type}`, type: "circle", source: `dot-${type}`, paint: { "circle-radius": 7, "circle-color": colorExpr(domain(S.points, type, "price_per_m2"), cfg.stops, "price_per_m2"), "circle-stroke-color": "#fff", "circle-stroke-width": 1.5 } });
+    map.on("mousemove", `dot-${type}`, e => { const p = S.properties[e.features[0].properties.i]; showPopup(e, `${LABEL[type]}, ${area(p.area)}<br><b>${money(p.total)}</b><br>${esc(place(p.ward || p.district))}`); });
     map.on("mouseleave", `dot-${type}`, hidePopup);
-    map.on("click", `dot-${type}`, e => selectDot(e, type));
+    map.on("click", `dot-${type}`, e => openHome(e.features[0].properties.i, false));
   });
+  map.addSource("here", { type: "geojson", data: { type: "FeatureCollection", features: [] } });
+  map.addLayer({ id: "here", type: "circle", source: "here", paint: { "circle-radius": 15, "circle-color": "rgba(0,0,0,0)", "circle-stroke-color": "#111", "circle-stroke-width": 3 } });
+}
+function mark(c) { map.getSource("here").setData({ type: "FeatureCollection", features: c ? [{ type: "Feature", geometry: { type: "Point", coordinates: c }, properties: {} }] : [] }); }
+function whereIs(i) { // exact street point, or the pin of the ward or district
+  const p = S.properties[i], dot = S.points.features.find(f => f.properties.i === i);
+  if (dot) return { c: dot.geometry.coordinates, zoom: 14.5 };
+  const pin = S.ward.features.find(f => f.properties.property_type === p.type && f.properties.area_label === p.ward) || S.district.features.find(f => f.properties.d === p.district);
+  return pin ? { c: pin.geometry.coordinates, zoom: 13 } : null;
 }
 
-function areaPopup(p) {
-  const d = p.geo_precision_tier === "DISTRICT_APPROXIMATE";
-  return `<div class="popup"><div>${d ? "District" : "Ward"} median · ${TYPE_LABEL[p.property_type]}</div>
-    <div class="price">${short(p.median_price_per_m2)} VND/m²</div>
-    <div>Middle half: ${short(p.price_per_m2_q25)} – ${short(p.price_per_m2_q75)}</div>
-    <div>${p.n_properties} properties · ${esc(p.area_label)}</div>
-    <div class="caveat">Location known only to the ${d ? "district" : "ward"}; the pin is approximate. Click for the list.</div></div>`;
+// ---------- explore ----------
+const chosenTypes = () => TYPES.filter(t => $("k-" + t).checked);
+function matches() {
+  const types = chosenTypes(), d = $("f-district").value, max = +$("f-budget").value || Infinity;
+  return S.properties.map((p, i) => ({ ...p, i })).filter(p => types.includes(p.type) && p.total && p.area && (!d || p.district === d) && p.total <= max);
 }
-function dotPopup(p) {
-  return `<div class="popup"><div>${TYPE_LABEL[p.property_type]} · ${esc(p.ward || p.district || "")}</div>
-    <div class="price">${short(p.price_per_m2)} VND/m²</div>
-    <div>${short(p.price_total)} VND total · ${p.area_m2 ?? "?"} m²</div>
-    ${p.n_listings > 1 ? `<div class="caveat">${p.n_listings} listings; prices differ by source.</div>` : ""}
-    <div>Click for sources and the estimate.</div></div>`;
+function homeRow(p) {
+  return `<button type="button" class="home" data-i="${p.i}"><span class="home-line"><span class="home-price">${money(p.total)}</span><span class="tag">${compare(p)}</span></span>
+    <span class="muted">${LABEL[p.type]}, ${area(p.area)}${p.bedrooms ? `, ${p.bedrooms} bed` : ""} · ${esc(place(p.ward || p.district))}</span></button>`;
 }
-
-function propertyCard(p) {
-  const listings = p.listings.length ? p.listings.map(l => `
-    <div class="listing-row"><span class="src">${esc(SOURCE_LABEL[l.src] || l.src)}</span>
-      <span>${short(l.ppm2)}/m² · ${short(l.total)} VND</span>
-      ${l.url ? `<a href="${esc(l.url)}" target="_blank" rel="noopener nofollow">view listing ↗</a>` : ""}</div>`).join("")
-    : '<div class="muted">No priced listing.</div>';
-  const est = p.estimate
-    ? `<div class="est">Estimated value: <b>${short(p.estimate.ppm2)} VND/m²</b>${p.estimate.total ? ` · ${short(p.estimate.total)} VND total` : ""}</div>`
-    : '<div class="est" style="background:#fafafa;border-color:#eee;color:#777">Not enough comparable data for an estimate.</div>';
-  return `<li class="prop-card"><div class="prop-head">${TYPE_LABEL[p.type] || esc(p.type)} · ${esc(p.ward || p.district || "Unknown area")} · ${p.area ?? "?"} m²${p.bedrooms ? " · " + p.bedrooms + " bed" : ""}</div>${listings}${est}</li>`;
+function renderList() {
+  const all = matches(), m = all.filter(p => !unlikely(p)).sort((a, b) => a.total - b.total), odd = all.length - m.length;
+  $("count").textContent = m.length ? `${m.length} ${m.length === 1 ? "property" : "properties"}, cheapest first.${odd ? ` ${odd} more ${odd === 1 ? "is" : "are"} left out: the price and my estimate differ more than three times, so one of them is probably wrong.` : ""}` : "Nothing matches. Try a larger budget or another district.";
+  $("list").innerHTML = m.slice(0, shown).map(homeRow).join(""); $("more").hidden = m.length <= shown;
 }
-function showList(title, sub, props) {
-  $("flow-body").innerHTML = `<h2>${esc(title)}</h2><p class="muted">${esc(sub)}</p>
-    <ul style="list-style:none;margin:0;padding:0">${props.map(propertyCard).join("") || '<li class="muted">No properties.</li>'}</ul>`;
+function applyFilters(move) {
+  shown = 20; renderList(); const types = chosenTypes(), d = $("f-district").value, max = +$("f-budget").value;
+  TYPES.forEach(t => {
+    const on = tab !== "accuracy" && types.includes(t); ["district", "ward", "dot"].forEach(k => vis(`${k}-${t}`, on)); vis(`cloud-${t}`, on && types.length === 1 && !d);
+    ["district", "ward"].forEach(k => map.setFilter(`${k}-${t}`, d ? ["==", ["get", "d"], d] : null));
+    const f = ["all"]; if (d) f.push(["==", ["get", "district"], d]); if (max) f.push(["<=", ["get", "price_total"], max]); map.setFilter(`dot-${t}`, f.length > 1 ? f : null);
+  });
+  if (move) { const f = d && S.district.features.concat(S.ward.features).find(f => f.properties.d === d); map.flyTo(f ? { center: f.geometry.coordinates, zoom: 12.3 } : { center: [106.69, 10.79], zoom: 10.8 }); }
 }
-function selectDot(e, type) {
-  const box = [[e.point.x - 6, e.point.y - 6], [e.point.x + 6, e.point.y + 6]];
-  const idx = [...new Set(map.queryRenderedFeatures(box, { layers: [`dot-${type}`] }).map(f => f.properties.i))];
-  showList(`${idx.length} ${idx.length === 1 ? "property" : "properties"} here (${TYPE_LABEL[type]})`, "Street-level location.", idx.map(i => S.properties[i]));
+function openDetail(html, onBack) {
+  back = onBack || null; $("detail").innerHTML = `<p><button type="button" class="link" id="back">Back</button></p>` + html;
+  ["explore", "check", "accuracy", "about"].forEach(t => $(t).hidden = true); $("detail").hidden = false; $("body").scrollTop = 0;
+  $("back").onclick = () => { const b = back; if (b) b(); else { mark(null); showTab(tab); } };
 }
-function selectArea(p, type) {
-  const ward = p.geo_precision_tier !== "DISTRICT_APPROXIMATE";
-  const list = S.properties.filter(q => q.type === type && q.precision === (ward ? "WARD" : "DISTRICT") && q.ppm2 != null &&
-    (ward ? q.ward === p.area_label : q.district === p.area_label));
-  showList(`${p.area_label} (${TYPE_LABEL[type]}): ${list.length} properties`, `Location known only to the ${ward ? "ward" : "district"}; the pin on the map is approximate.`, list);
+function rangeBar(lo, hi, mid, ask) {
+  const all = [lo, hi, mid, ask].filter(x => x != null), a = Math.min(...all) * .85, b = Math.max(...all) * 1.12, x = v => Math.min(94, Math.max(6, 100 * (v - a) / (b - a)));
+  return `<div class="range"><div class="mid" style="left:${x(lo)}%;right:${100 - x(hi)}%"></div>${ask != null ? `<i style="left:${x(ask)}%"></i><span class="up" style="left:${Math.min(80, Math.max(20, x(ask)))}%">Asking ${money(ask)}</span>` : ""}
+    <span class="down" style="left:${Math.min(x(lo), 40)}%">${money(lo)}</span><span class="down" style="left:${Math.max(x(hi), 62)}%">${money(hi)}</span></div>`;
 }
-function emptyFlow() {
-  $("flow-body").innerHTML = $("mode").value === "market"
-    ? '<p class="muted">Click a dot or pin on the map to see the properties there: every source\'s asking price, a link to each listing, and the estimated value.</p>'
-    : '<p class="muted">Click a coloured dot or circle to compare the model\'s estimates with the actual asking prices.</p>';
+function openHome(i, fly = true, onBack) {
+  const p = S.properties[i], w = whereIs(i), e = p.estimate, exact = p.precision === "STREET";
+  openDetail(`<h2>${LABEL[p.type] || "Property"}, ${area(p.area)}${p.bedrooms ? `, ${p.bedrooms} bedrooms` : ""}</h2><p class="muted">${esc(place(p.ward || p.district))}</p>
+    <p class="muted" style="margin:0">Asking price</p><p class="big">${money(p.total)}</p><p class="muted">${perM2(p.ppm2)}</p>
+    <div class="box">${e ? `<p class="muted" style="margin:0">Estimated from similar properties nearby</p><p class="big" style="font-size:20px">${money(e.total)}</p><p>${compare(p)}. ${typical(p.type)}</p>` : "<p>There were too few similar properties for an estimate.</p>"}</div>
+    <h3>${p.listings.length > 1 ? `${p.listings.length} listings that appear to be this property` : "Source"}</h3>
+    ${p.listings.map(l => `<div class="src"><span>${esc(SOURCE_LABEL[l.src] || l.src)}, ${money(l.total)}</span>${l.url ? `<a href="${esc(l.url)}" target="_blank" rel="noopener nofollow">Original listing</a>` : ""}</div>`).join("")}
+    <p class="muted" style="margin-top:12px">${exact ? "The street is known." : "The address is only known to the ward or district, so the marker is approximate."} Listings may since have been taken down.</p>`, onBack);
+  if (w) { mark(w.c); if (fly) map.flyTo({ center: w.c, zoom: w.zoom }); }
 }
-
-function updateLegend() {
-  const types = TYPES.filter(t => $(`t-${t}`).checked);
-  $("legend-scales").innerHTML = types.map(t => {
-    const d = domain(S.points, t, "price_per_m2"), g = COLORS[t].stops.map(([, c]) => `rgb(${c})`).join(",");
-    return `<div style="margin:6px 0 2px;font-size:11px;font-weight:600">${TYPE_LABEL[t]}</div>
-      <div style="height:9px;border-radius:3px;background:linear-gradient(to right,${g})"></div>
-      <div style="display:flex;justify-content:space-between;font-size:10.5px;color:#444">${d ? `<span>${short(d[0])}</span><span>${short(d[1])}</span>` : "<span>no data</span>"}</div>`;
-  }).join("");
+function typical(type) { const s = S.vsummary.protocols.within_district.segments[type]; return s ? `Estimates for ${PLURAL[type].toLowerCase()} are typically off by ${Math.round(s.medape_pct)}%.` : ""; }
+function openArea(p, type, ward) {
+  const list = S.properties.map((q, i) => ({ ...q, i })).filter(q => q.type === type && q.precision === (ward ? "WARD" : "DISTRICT") && q.ppm2 != null && (ward ? q.ward : q.district) === p.area_label);
+  openDetail(`<h2>${PLURAL[type]} in ${esc(place(p.area_label))}</h2><p>Middle price <b>${perM2(p.median_price_per_m2)}</b>. Half of them ask between ${perM2(p.price_per_m2_q25)} and ${perM2(p.price_per_m2_q75)}.</p>${list.map(homeRow).join("")}`);
+  $("detail").querySelectorAll(".home").forEach(b => b.onclick = () => openHome(+b.dataset.i, false, () => openArea(p, type, ward)));
 }
 
-// ---------- verification view ----------
+// ---------- price check: middle price per m² of the most similar sizes, same type and district ----------
+const usable = () => S.properties.map((p, i) => ({ ...p, i })).filter(p => p.ppm2 && p.area && p.total && p.district && TYPES.includes(p.type));
+function similar(pool, type, district, size, skip) {
+  const c = pool.filter(p => p.type === type && p.district === district && p.i !== skip);
+  return c.length < 5 ? null : c.sort((a, b) => Math.abs(Math.log(a.area / size)) - Math.abs(Math.log(b.area / size))).slice(0, SIMILAR);
+}
+function testCheck() { // run the check on every listing, each time leaving that listing out
+  const pool = usable(), err = {}; TYPES.forEach(t => err[t] = []);
+  pool.forEach(p => { const c = similar(pool, p.type, p.district, p.area, p.i); if (c) err[p.type].push(Math.abs(median(c.map(q => q.ppm2)) / p.ppm2 - 1)); });
+  return Object.fromEntries(TYPES.map(t => [t, 100 * median(err[t])]));
+}
+function fillCheckDistricts() {
+  const type = $("c-type").value, n = {}, keep = $("c-district").value; usable().forEach(p => { if (p.type === type) n[p.district] = (n[p.district] || 0) + 1; });
+  const ds = Object.keys(n).filter(d => n[d] >= 5).sort(byPlace); $("c-district").innerHTML = ds.map(d => `<option value="${esc(d)}">${esc(place(d))}</option>`).join("");
+  $("c-district").value = ds.includes(keep) ? keep : ds.includes("Quận 7") ? "Quận 7" : ds[0];
+}
+const byPlace = (a, b) => place(a).localeCompare(place(b), "en", { numeric: true });
+function priceLabel() { $("c-price-label").textContent = currency === "usd" ? "Asking price ($)" : "Asking price (million ₫)"; }
+function runCheck() {
+  const type = $("c-type").value, d = $("c-district").value, size = +$("c-area").value, raw = +$("c-price").value, ask = raw ? raw * (currency === "usd" ? VND_PER_USD : 1e6) : null;
+  const c = similar(usable(), type, d, size); if (!c || !size) { $("check-result").innerHTML = "<p>There are too few listings to compare with.</p>"; return; }
+  const v = c.map(p => p.ppm2), mid = median(v) * size, lo = quantile(v, .25) * size, hi = quantile(v, .75) * size, diff = ask ? pctOf(ask, mid) : 0;
+  const say = !ask ? "" : ask > hi ? `<b class="high">Higher than most.</b> ${diff}% above the middle of similar listings.` : ask < lo ? `<b class="low">Lower than most.</b> ${-diff}% below the middle of similar listings. Worth asking why.` : "<b>In line with similar listings.</b>";
+  $("check-result").innerHTML = `<div class="box"><p class="muted" style="margin:0">Similar listings suggest about</p><p class="big">${money(mid)}</p>${say ? `<p>${say}</p>` : ""}${rangeBar(lo, hi, mid, ask)}
+    <p class="muted">The blue band holds the middle half of ${c.length} similar listings. In a test on every listing, this check was typically off by ${Math.round(S.checkError[type])}% for ${PLURAL[type].toLowerCase()}.</p></div>
+    <h3>Compared with</h3>${c.map(homeRow).join("")}`;
+  const pin = S.district.features.concat(S.ward.features).find(f => f.properties.d === d); if (pin) map.flyTo({ center: pin.geometry.coordinates, zoom: 12.3 });
+  $("check-result").querySelectorAll(".home").forEach(b => b.onclick = () => openHome(+b.dataset.i));
+}
+
+// ---------- accuracy ----------
 function errColor(t) {
   if (t == null) return "#9299a1";
   const stops = [[0, [26, 152, 80]], [.25, [145, 207, 96]], [.5, [254, 224, 139]], [.75, [252, 141, 89]], [1, [215, 48, 39]]];
   return rampColor(Math.max(0, Math.min(1, t)), stops);
 }
 function verificationData() {
-  const type = $("vtype").value, proto = $("protocol").value;
+  const type = $("v-type").value, proto = $("v-protocol").value;
   const f = S.verification.features.filter(x => x.properties.property_type === type && x.properties.protocol === proto)
     .map(x => ({ ...x, properties: { ...x.properties, color: errColor(x.properties.kind === "point" ? x.properties.abs_pct_error : (x.properties.medape_pct == null ? null : x.properties.medape_pct / 100)) } }));
-  return {
-    points: { type: "FeatureCollection", features: f.filter(x => x.properties.kind === "point") },
-    groups: { type: "FeatureCollection", features: f.filter(x => x.properties.kind !== "point") },
-  };
+  return { type: "FeatureCollection", features: f };
 }
-function addVerificationLayers() {
-  const d = verificationData();
-  map.addSource("v-groups", { type: "geojson", data: d.groups });
-  map.addLayer({ id: "v-groups", type: "circle", source: "v-groups", layout: { visibility: "none" }, paint: {
-    "circle-radius": ["interpolate", ["linear"], ["get", "n_total"], 1, 8, 40, 22], "circle-color": ["get", "color"],
-    "circle-opacity": .85, "circle-stroke-color": "#fff", "circle-stroke-width": 1.5 } });
-  map.addSource("v-points", { type: "geojson", data: d.points });
-  map.addLayer({ id: "v-points", type: "circle", source: "v-points", layout: { visibility: "none" }, paint: {
-    "circle-radius": 5.5, "circle-color": ["get", "color"], "circle-opacity": .9, "circle-stroke-color": "#333", "circle-stroke-width": 1 } });
-  map.on("mousemove", "v-groups", e => showPopup(e, groupPopup(e.features[0].properties)));
-  map.on("mouseleave", "v-groups", hidePopup);
-  map.on("click", "v-groups", e => selectGroup(e.features[0].properties));
-  map.on("mousemove", "v-points", e => showPopup(e, casePopup(e.features[0].properties)));
-  map.on("mouseleave", "v-points", hidePopup);
-  map.on("click", "v-points", e => showCases(`${TYPE_LABEL[e.features[0].properties.property_type]} · ${e.features[0].properties.district || ""}`, [e.features[0].properties]));
-}
-function pct(x) { return x == null ? "n/a" : (x * 100).toFixed(1) + "%"; }
-function groupPopup(p) {
-  return `<div class="popup"><b>${esc(p.district)}</b> · ${TYPE_LABEL[p.property_type]}<div>${p.n_scored} of ${p.n_total} test properties scored</div>
-    <div>Median error: <b>${p.medape_pct == null ? "n/a" : p.medape_pct.toFixed(1) + "%"}</b></div><div>Click for each property.</div></div>`;
-}
-function casePopup(p) {
-  return `<div class="popup"><b>${TYPE_LABEL[p.property_type]}</b> · ${esc(p.district || "")}
-    <div>${p.status === "estimated" && p.abs_pct_error != null ? "Error " + pct(p.abs_pct_error) : "No estimate / not scored"}</div></div>`;
-}
-function caseHtml(c) {
-  if (c.status !== "estimated" || c.abs_pct_error == null)
-    return `<div class="case">Asking ${short(c.actual)}/m² · <span class="muted">no estimate or not scored</span></div>`;
-  const s = c.signed_pct_error;
-  return `<div class="case"><span class="swatch" style="background:${errColor(c.abs_pct_error)}"></span>
-    Asking <b>${short(c.actual)}</b>/m² · estimated <b>${short(c.estimated)}</b>/m² · error ${pct(c.abs_pct_error)} (${s > 0 ? "over" : "under"})</div>`;
-}
-function showCases(title, cases, extra) {
-  $("flow-body").innerHTML = `<h2>${esc(title)}</h2>${extra || ""}<h3>Test properties</h3>${cases.map(caseHtml).join("") || '<p class="muted">None.</p>'}
-    <p class="muted" style="margin-top:10px">The model never saw these properties' prices. Asking prices are not transaction prices.</p>`;
-}
-function selectGroup(p) {
-  const cases = typeof p.cases === "string" ? JSON.parse(p.cases) : p.cases;
-  showCases(`${p.district} · ${TYPE_LABEL[p.property_type]}`, cases,
-    `<p class="muted">${PROTOCOL_LABEL[p.protocol]} test. Locations known only to the ward or district, grouped at one approximate point.</p>
-     <div class="stat"><span>Median error</span><span>${p.medape_pct == null ? "n/a" : p.medape_pct.toFixed(1) + "%"}</span></div>
-     <div class="stat"><span>Scored</span><span>${p.n_scored} of ${p.n_total}</span></div>`);
-}
-function refreshVerification() {
-  const d = verificationData();
-  map.getSource("v-points").setData(d.points); map.getSource("v-groups").setData(d.groups);
-  const proto = S.vsummary.protocols[$("protocol").value], seg = proto.segments[$("vtype").value];
-  $("vsummary").innerHTML = `<div class="stat"><span>Median error (${TYPE_LABEL[$("vtype").value].toLowerCase()})</span><span>${seg.medape_pct == null ? "n/a" : seg.medape_pct.toFixed(1) + "%"}</span></div>
-    <div class="stat"><span>Median error (all types)</span><span>${proto.medape_pct == null ? "n/a" : proto.medape_pct.toFixed(1) + "%"}</span></div>
-    <div class="stat"><span>Test properties scored</span><span>${seg.n_scored} of ${seg.n_total}</span></div>`;
-}
-
-// ---------- context layers ----------
-function addContextLayers() {
-  map.addSource("metro", { type: "geojson", data: S.metro });
-  map.addLayer({ id: "metro", type: "circle", source: "metro", layout: { visibility: "none" }, paint: { "circle-radius": 5, "circle-color": "#8e24aa", "circle-stroke-color": "#fff", "circle-stroke-width": 1.5 } });
-  map.addLayer({ id: "metro-label", type: "symbol", source: "metro", layout: { visibility: "none", "text-field": ["get", "name"], "text-size": 10, "text-offset": [0, 1.2], "text-anchor": "top" }, paint: { "text-color": "#1a3a6b", "text-halo-color": "#fff", "text-halo-width": 1 } });
-  map.addSource("pois", { type: "geojson", data: S.pois });
-  AMENITIES.forEach(a => {
-    map.addLayer({ id: `poi-${a.key}`, type: "circle", source: "pois", filter: ["==", ["get", "category"], a.key], layout: { visibility: "none" },
-      paint: { "circle-radius": 4.5, "circle-color": a.color, "circle-opacity": .85, "circle-stroke-color": "#fff", "circle-stroke-width": 1 } });
-    map.on("mousemove", `poi-${a.key}`, e => showPopup(e, `<div class="popup"><b>${esc(e.features[0].properties.name || "(unnamed)")}</b><div>${a.label} · OpenStreetMap</div></div>`));
-    map.on("mouseleave", `poi-${a.key}`, hidePopup);
+function addVerificationLayer() {
+  map.addSource("tests", { type: "geojson", data: verificationData() });
+  map.addLayer({ id: "tests", type: "circle", source: "tests", layout: { visibility: "none" }, paint: { "circle-radius": ["case", ["==", ["get", "kind"], "point"], 7, ["interpolate", ["linear"], ["coalesce", ["get", "n_total"], 1], 1, 10, 40, 24]], "circle-color": ["get", "color"], "circle-opacity": .88, "circle-stroke-color": "#fff", "circle-stroke-width": 1.5 } });
+  map.on("mousemove", "tests", e => { const p = e.features[0].properties, x = p.kind === "point" ? (p.abs_pct_error == null ? null : 100 * p.abs_pct_error) : p.medape_pct; showPopup(e, `${esc(place(p.district))}<br><b>${x == null ? "No estimate" : "Off by " + Math.round(x) + "%"}</b>${p.kind === "point" ? "" : `<br>Middle of ${p.n_scored} tests`}`); });
+  map.on("mouseleave", "tests", hidePopup);
+  map.on("click", "tests", e => {
+    const p = e.features[0].properties, cases = p.kind === "point" ? [p] : (typeof p.cases === "string" ? JSON.parse(p.cases) : p.cases);
+    openDetail(`<h2>${PLURAL[p.property_type]} in ${esc(place(p.district))}</h2><p>Each row is one property whose price was hidden from the system.</p>` + cases.map(c => c.abs_pct_error == null
+      ? `<div class="src"><span>Asking ${perM2(c.actual)}</span><span class="muted">No estimate</span></div>`
+      : `<div class="src"><span>Asking ${perM2(c.actual)}<br><span class="muted">Estimated ${perM2(c.estimated)}</span></span><span><i class="dot" style="background:${errColor(c.abs_pct_error)}"></i> ${Math.round(100 * c.abs_pct_error)}% ${c.signed_pct_error > 0 ? "too high" : "too low"}</span></div>`).join(""));
   });
 }
-function vis(id, on) { if (map.getLayer(id)) map.setLayoutProperty(id, "visibility", on ? "visible" : "none"); }
-
-function applyMode() {
-  const market = $("mode").value === "market";
-  TYPES.forEach(t => marketLayers(t).forEach(id => vis(id, market && $(`t-${t}`).checked)));
-  ["v-points", "v-groups"].forEach(id => vis(id, !market));
-  $("market-controls").hidden = !market; $("verification-controls").hidden = market;
-  $("legend-market").hidden = !market; $("legend-verification").hidden = market;
-  $("mode-note").textContent = MODE_NOTE[$("mode").value];
-  if (!market) refreshVerification();
-  updateLegend(); hidePopup(); emptyFlow();
+function renderAccuracy() {
+  const p = S.vsummary.protocols[$("v-protocol").value], known = $("v-protocol").value === "within_district", n = TYPES.reduce((s, t) => s + p.segments[t].n_scored, 0);
+  $("bars").innerHTML = TYPES.map(t => `<div class="bar"><span>${PLURAL[t]}</span><div><i style="width:${p.segments[t].medape_pct}%"></i></div><b>${Math.round(p.segments[t].medape_pct)}%</b></div>`).join("");
+  $("verdict").innerHTML = (known ? "<b>Useful as a rough guide for apartments.</b> Houses are harder, and land depends on details that listings leave out." : "<b>Not reliable without local listings.</b> With a whole district hidden, errors grow for every type.") + ` Based on ${n} tests.`;
+  map.getSource("tests").setData(verificationData());
 }
+
+// ---------- page ----------
+function showTab(t) {
+  tab = t; $("detail").hidden = true; ["explore", "check", "accuracy", "about"].forEach(x => { $(x).hidden = x !== t; $("t-" + x).setAttribute("aria-selected", x === t); });
+  $("body").scrollTop = 0; hidePopup(); if (!S.ready) return;
+  vis("tests", t === "accuracy"); if (t === "accuracy") { mark(null); renderAccuracy(); map.flyTo({ center: [106.69, 10.79], zoom: 10.5 }); } applyFilters(false);
+}
+function scales() {
+  $("scales").innerHTML = TYPES.map(t => { const d = domain(S.points, t, "price_per_m2"); return `<div style="margin-top:8px;font-size:13.5px">${PLURAL[t]}, price per m²</div><div class="scale" style="background:linear-gradient(to right,${COLORS[t].stops.map(([, c]) => `rgb(${c})`)})"></div><div class="ends"><span>${money(d[0])}</span><span>${money(d[1])}</span></div>`; }).join("");
+}
+function budgets() {
+  const keep = $("f-budget").value; $("f-budget").innerHTML = '<option value="">Any</option>' + [2, 3, 5, 8, 12, 20, 50].map(b => `<option value="${b * 1e9}">Up to ${money(b * 1e9)}</option>`).join(""); $("f-budget").value = keep;
+}
+function setCurrency(c) {
+  const old = currency; currency = c; $("usd").setAttribute("aria-pressed", c === "usd"); $("vnd").setAttribute("aria-pressed", c === "vnd");
+  if (old !== c && $("c-price").value) $("c-price").value = Math.round(c === "usd" ? $("c-price").value * 1e6 / VND_PER_USD : $("c-price").value * VND_PER_USD / 1e6);
+  priceLabel(); if (!S.ready) return; budgets(); scales(); renderList(); if ($("check-result").innerHTML) runCheck(); if (!$("detail").hidden) { mark(null); showTab(tab); }
+}
+$("types").innerHTML = TYPES.map(t => `<label><input type="checkbox" id="k-${t}" ${t === "apartment" ? "checked" : ""} class="sr"><span class="dot" style="background:${COLORS[t].swatch}"></span>${PLURAL[t]}</label>`).join("");
+["explore", "check", "accuracy", "about"].forEach(t => $("t-" + t).onclick = () => { mark(null); showTab(t); });
+$("usd").onclick = () => setCurrency("usd"); $("vnd").onclick = () => setCurrency("vnd"); priceLabel(); showTab("explore");
 
 map.on("load", async () => {
   try {
-    status("Loading map data…");
-    const [properties, points, ward, district, surface, metro, pois, verification, vsummary] = await Promise.all(
-      ["properties.json", "points.geojson", "ward.geojson", "district.geojson", "surface.geojson", "metro.geojson", "pois.geojson", "verification.geojson", "verification_summary.json"].map(n => getJson("data/" + n)));
-    S = { properties, points, ward, district, surface, metro, pois, verification, vsummary };
-    addMarketLayers(); addContextLayers(); addVerificationLayers();
-    status("");
-    $("mode").addEventListener("change", applyMode);
-    TYPES.forEach(t => $(`t-${t}`).addEventListener("change", applyMode));
-    ["protocol", "vtype"].forEach(id => $(id).addEventListener("change", () => { refreshVerification(); emptyFlow(); }));
-    $("metro").addEventListener("change", () => { vis("metro", $("metro").checked); vis("metro-label", $("metro").checked); });
-    AMENITIES.forEach(a => $(`a-${a.key}`).addEventListener("change", () => vis(`poi-${a.key}`, $(`a-${a.key}`).checked)));
-    $("legend-btn").addEventListener("click", () => $("legend").classList.toggle("open"));
-    applyMode();
-  } catch (err) {
-    status("Could not load the map data: " + err.message, true);
-  }
+    status("Loading prices…");
+    const names = ["properties.json", "points.geojson", "ward.geojson", "district.geojson", "surface.geojson", "metro.geojson", "pois.geojson", "verification.geojson", "verification_summary.json"];
+    const [properties, points, ward, district, surface, metro, pois, verification, vsummary] = await Promise.all(names.map(n => getJson("data/" + n)));
+    S = { properties, points, ward, district, surface, metro, pois, verification, vsummary }; S.checkError = testCheck();
+    addMarketLayers(); addVerificationLayer();
+    map.addSource("metro", { type: "geojson", data: metro }); map.addSource("pois", { type: "geojson", data: pois });
+    [{ key: "metro", label: "Metro line 1 stations", color: "#8e24aa" }, ...AMENITIES.map(a => ({ ...a, label: { school: "Schools", hospital: "Hospitals", market: "Markets", park: "Parks" }[a.key] }))].forEach(a => {
+      const id = "x-" + a.key, m = a.key === "metro";
+      map.addLayer({ id, type: "circle", source: m ? "metro" : "pois", ...(m ? {} : { filter: ["==", ["get", "category"], a.key] }), layout: { visibility: "none" }, paint: { "circle-radius": 5, "circle-color": a.color, "circle-stroke-color": "#fff", "circle-stroke-width": 1 } });
+      map.on("mousemove", id, e => showPopup(e, `<b>${esc(e.features[0].properties.name || "Unnamed")}</b><br>${a.label}`)); map.on("mouseleave", id, hidePopup);
+      const l = document.createElement("label"); l.className = "layer"; l.innerHTML = `<input type="checkbox"><span class="dot" style="background:${a.color}"></span>${a.label}`; l.firstChild.onchange = e => vis(id, e.target.checked); $("layers").append(l);
+    });
+    S.ready = true;
+    const ds = [...new Set(properties.map(p => p.district).filter(Boolean))].sort(byPlace); $("f-district").innerHTML = '<option value="">All districts</option>' + ds.map(d => `<option value="${esc(d)}">${esc(place(d))}</option>`).join("");
+    budgets(); scales(); fillCheckDistricts(); applyFilters(false); status("");
+    TYPES.forEach(t => $("k-" + t).onchange = () => applyFilters(false)); $("f-district").onchange = () => applyFilters(true); $("f-budget").onchange = () => applyFilters(false);
+    $("more").onclick = () => { shown += 20; renderList(); }; $("list").onclick = e => { const b = e.target.closest(".home"); if (b) openHome(+b.dataset.i); };
+    $("example").onclick = () => openHome(EXAMPLE);
+    $("c-type").onchange = fillCheckDistricts; $("check-form").onsubmit = e => { e.preventDefault(); runCheck(); };
+    ["v-protocol", "v-type"].forEach(id => $(id).onchange = renderAccuracy);
+    if (tab !== "explore") showTab(tab);
+  } catch (err) { console.error(err); status("The prices could not be loaded. Please refresh the page."); }
 });
-map.on("error", e => status("Map error: " + (e && e.error ? e.error.message : "unknown"), true));
+map.on("error", e => console.warn(e && e.error ? e.error.message : e));
+const EXAMPLE = 21; // an apartment on a known street in Thủ Đức City
 </script>
 </body>
 </html>

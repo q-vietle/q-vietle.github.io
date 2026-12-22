@@ -9,7 +9,7 @@ Plain static HTML and CSS: no build step, no scripts.
 ```
 index.html              # the whole site: About, Education, Publications, Talks, Teaching, Project demos
 assets/css/style.css    # the only stylesheet; follows the reader's light or dark setting
-projects/hcmc-map/      # price map of Ho Chi Minh City (data built by src/export_public_map.py in the Real-estate-project repo)
+projects/hcmc-map/      # price map of Ho Chi Minh City (data built by src/export_public_map.py in the hcmc-price-map repo)
 projects/dallas-underwriting/ # interactive calculator (same calculation as real-estate-data-quality/outputs/dallas.html)
 projects/king-county/   # house price report (static HTML exported from the R analysis)
 projects/vaccine-sentiment/ # vaccine sentiment report, aggregates and results
