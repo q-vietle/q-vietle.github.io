@@ -1,32 +1,15 @@
-# Quoc Viet Le — Portfolio
+# q-vietle.github.io
 
-Personal portfolio site, live at https://q-vietle.github.io
+Source of my website, https://q-vietle.github.io. It is static HTML and CSS, without a build step.
 
-Plain static HTML and CSS: no build step, no scripts.
+| Path | Content |
+|---|---|
+| `index.html` | the home page |
+| `assets/` | stylesheet and the two fonts (STIX Two Text, Libre Franklin), served from here with their licenses |
+| `tools/` | `figures.py` redraws the figures of the home page from `figures.json`; `check_calculator.cjs` checks the Dallas calculator against the Python model |
+| `projects/hcmc-map/` | price map of Ho Chi Minh City; the data come from [hcmc-price-map](https://github.com/q-vietle/hcmc-price-map) |
+| `projects/dallas-underwriting/` | calculator and memo from [dallas-apartment-investment](https://github.com/q-vietle/dallas-apartment-investment) |
+| `projects/king-county/` | report from [king-county-house-prices](https://github.com/q-vietle/king-county-house-prices) |
+| `projects/vaccine-sentiment/` | report from [vaccine-sentiment](https://github.com/q-vietle/vaccine-sentiment) |
 
-## Structure
-
-```
-index.html              # the whole site: About, Education, Publications, Talks, Teaching, Project demos
-assets/css/style.css    # the only stylesheet; follows the reader's light or dark setting
-projects/hcmc-map/      # price map of Ho Chi Minh City (data built by src/export_public_map.py in the hcmc-price-map repo)
-projects/dallas-underwriting/ # interactive calculator (same calculation as real-estate-data-quality/outputs/dallas.html)
-projects/king-county/   # house price report (static HTML exported from the R analysis)
-projects/vaccine-sentiment/ # vaccine sentiment report, aggregates and results
-projects/index.html     # redirects old links to the demos on the home page
-.github/workflows/      # GitHub Pages deployment
-```
-
-## Editing content
-
-Everything is in `index.html`. To add a demo, put it in its own folder under `projects/`, then copy one
-`<li>` in the "Project demos" section.
-
-## Local preview
-
-Open `index.html` in a browser, or run `python -m http.server 8000` and visit http://localhost:8000.
-
-## Deployment
-
-Pushing to `main` triggers `.github/workflows/pages.yml`.
-In GitHub: **Settings → Pages → Source: GitHub Actions**.
+To preview it, run `python -m http.server 8000` and open http://localhost:8000. A push to `main` publishes the site through GitHub Actions.

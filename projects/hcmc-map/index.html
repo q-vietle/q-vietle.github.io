@@ -124,7 +124,7 @@
       <div id="list"></div>
       <button type="button" class="btn plain" id="more" hidden>Show more</button>
       <details><summary>Map key and extra layers</summary>
-        <p class="muted" style="margin-top:8px">A dot is one property on a known street. A pin is the middle price of a ward or district, placed roughly. Darker means a higher price per m². Choose a single type to also see the general price level as a soft colour.</p>
+        <p class="muted" style="margin-top:8px">A dot is one property on a known street. A pin is the middle price of a ward or district, placed roughly. Darker means a higher price per m². Choose a single type to also see the general price level as a soft color.</p>
         <div id="scales"></div>
         <div id="layers"></div>
       </details>
@@ -145,7 +145,7 @@
 
     <section id="accuracy" role="tabpanel" aria-labelledby="t-accuracy" hidden>
       <h2>How good are the estimates?</h2>
-      <p>I hid the prices of some properties, estimated them, then compared. The bars show the typical gap between the estimate and the asking price. Shorter is better. These bars show one choice of hidden properties. Over 500 different choices the gap averages 21% for apartments, 31% for houses and 44% for land.</p>
+      <p>I hid the prices of some properties, estimated them, then compared. The bars show the typical gap between the estimate and the asking price. Shorter is better. These bars show one choice of hidden properties. Over 500 different choices the gap averages 20% for apartments, 26% for houses and 34% for land.</p>
       <div class="bars" id="bars"></div>
       <p id="verdict"></p>
       <div class="fields">
@@ -154,7 +154,7 @@
       </div>
       <div class="scale" style="background:linear-gradient(to right,#1a9850,#fee08b,#d73027)"></div>
       <div class="ends"><span>Exact</span><span>Off by 100% or more</span></div>
-      <p class="muted" style="margin-top:8px">Click a circle on the map to see each test. Grey means there was no estimate.</p>
+      <p class="muted" style="margin-top:8px">Click a circle on the map to see each test. Gray means there was no estimate.</p>
     </section>
 
     <section id="about" role="tabpanel" aria-labelledby="t-about" hidden>
@@ -164,15 +164,15 @@
       <ol class="steps">
         <li><b>Collect</b> public listings from three websites.</li>
         <li><b>Read</b> each one with a language model that runs on my own computer, and check the result against fixed rules.</li>
-        <li><b>Merge</b> repeated listings into 1,025 separate properties.</li>
+        <li><b>Merge</b> repeated listings. The 971 listings with a price become 940 properties; another 83 properties have no price in their ads.</li>
         <li><b>Place</b> each property as precisely as its address allows, and no more precisely than that.</li>
         <li><b>Estimate</b> its value from similar properties nearby.</li>
         <li><b>Test</b> the estimates on prices the system never saw.</li>
       </ol>
       <h3>What to keep in mind</h3>
-      <p>These are asking prices collected over six days in September 2026, not final sale prices. Use the estimates as a rough guide for apartments; for land they are often far off. Reading listings is also imperfect: on 74 checked listings the price was right 92% of the time and the size 72%, using answers reviewed by an AI model rather than a person.</p>
+      <p>These are asking prices collected over six days in September 2026, not final sale prices. Use the estimates as a rough guide for apartments; for land they are often far off. Reading listings is also imperfect: compared with labels made by another AI model on 74 listings, 92% of prices and 72% of sizes agree. A check by a person is still missing.</p>
       <h3>Built with</h3>
-      <p>Python, PostgreSQL with PostGIS, a local language model (Qwen2.5), scikit-learn, 652 automated tests, and MapLibre for the map. <a href="https://github.com/q-vietle/hcmc-price-map" target="_blank" rel="noopener">See the code</a>.</p>
+      <p>Python, PostgreSQL with PostGIS, a local language model (Qwen2.5), scikit-learn, and MapLibre for the map. <a href="https://github.com/q-vietle/hcmc-price-map" target="_blank" rel="noopener">See the code</a>.</p>
       <h3>Contact</h3>
       <p><a href="mailto:quocvietlework@gmail.com">quocvietlework@gmail.com</a> · <a href="../../index.html">Other projects</a></p>
       <p class="muted">Dollar amounts use 26,000 VND per dollar. Please do not redistribute the data. Map © OpenStreetMap contributors, OpenFreeMap.</p>
@@ -350,7 +350,7 @@ function openHome(i, fly = true, onBack) {
   if (w) { mark(w.c); if (fly) map.flyTo({ center: w.c, zoom: w.zoom }); }
 }
 // average typical error over 500 random splits
-const TYPICAL = { apartment: 21, house: 31, land: 44 };
+const TYPICAL = { apartment: 20, house: 26, land: 34 };
 function typical(type) { return TYPICAL[type] ? `Estimates for ${PLURAL[type].toLowerCase()} are typically off by ${TYPICAL[type]}%.` : ""; }
 function openArea(p, type, ward) {
   const list = S.properties.map((q, i) => ({ ...q, i })).filter(q => q.type === type && q.precision === (ward ? "WARD" : "DISTRICT") && q.ppm2 != null && (ward ? q.ward : q.district) === p.area_label);

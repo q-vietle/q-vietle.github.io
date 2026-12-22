@@ -1,0 +1,142 @@
+"""Draw the figures on the home page and put them into index.html.
+
+Run after a project's results change:  python tools/figures.py
+The numbers are in tools/figures.json, with the file in each project that they come from.
+"""
+import json
+import re
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+DATA = json.loads((ROOT / "tools" / "figures.json").read_text(encoding="utf-8"))
+W = 440  # drawing width; text stays readable when a phone shrinks it
+
+
+def text(x, y, s, cls="", anchor="start"):
+    return f'<text x="{x:.1f}" y="{y:.1f}" class="{cls}" text-anchor="{anchor}">{s}</text>'
+
+
+def rect(x, y, w, h, cls):
+    return f'<rect x="{x:.1f}" y="{y:.1f}" width="{max(w, 0):.1f}" height="{h:.1f}" class="{cls}"/>'
+
+
+def line(x1, y1, x2, y2, cls="axis"):
+    return f'<line x1="{x1:.1f}" y1="{y1:.1f}" x2="{x2:.1f}" y2="{y2:.1f}" class="{cls}"/>'
+
+
+def path(points, cls):
+    return f'<polyline points="{" ".join(f"{x:.1f},{y:.1f}" for x, y in points)}" class="ln {cls}"/>'
+
+
+def svg(height, title, parts):
+    return (f'<svg viewBox="0 0 {W} {height}" role="img" aria-label="{title}">' + "".join(parts) + "</svg>")
+
+
+def readmission(d):
+    """Share readmitted by discharge destination; the rehabilitation stay itself in orange."""
+    out, x0, scale = [], 122, (W - 122 - 150) / 27
+    for i, (name, patients, readmitted, rehab) in enumerate(d["rows"]):
+        y = 34 + 46 * i
+        total, part = 100 * readmitted / patients, 100 * rehab / patients
+        out += [text(x0 - 10, y + 18, name, "", "end"), rect(x0, y, scale * (total - part), 26, "blue"),
+                rect(x0 + scale * (total - part), y, scale * part, 26, "signal"),
+                text(x0 + scale * total + 7, y + 18, f"{total:.0f}%", "b")]
+        if part > 5:
+            out.append(text(x0 + scale * total + 40, y + 18, f"({part:.0f}% rehab)", "m"))
+    out.append(text(0, 15, "Readmitted within 30 days, by discharge destination", "b"))
+    return svg(34 + 46 * len(d["rows"]) + 2, d["alt"], out)
+
+
+def intervals(d):
+    out, x0, x1 = [text(0, 15, d["title"], "b")], 150, W - 62
+    low, high = d["range"]
+    x = lambda v: x0 + (v - low) / (high - low) * (x1 - x0)
+    bottom = 44 + 46 * len(d["rows"]) - 12
+    out.append(line(x(0), 30, x(0), bottom))
+    for t in d["ticks"]:
+        out.append(text(x(t), bottom + 18, f"${t:g}" if t else "0", "m", "middle"))
+    for i, (name, est, lo, hi, cls) in enumerate(d["rows"]):
+        y = 52 + 46 * i
+        out += [text(x0 - 14, y + 4, name, "", "end"), f'<line x1="{x(lo):.1f}" y1="{y}" x2="{x(hi):.1f}" y2="{y}" class="l{cls}" stroke-width="2.4"/>',
+                f'<circle cx="{x(est):.1f}" cy="{y}" r="5.5" class="{cls}"/>', text(W, y + 4, f"${est:.2f}", "b", "end")]
+    return svg(bottom + 26, d["alt"], out)
+
+
+def var(d):
+    """Daily losses as thin bars with the 250-day limit as a line."""
+    rows, x0, x1, top, base = d["rows"], 26, W - 4, 40, 196
+    x = lambda i: x0 + i / (len(rows) - 1) * (x1 - x0)
+    y = lambda v: base - v / 15 * (base - top)
+    out = [text(0, 15, d["title"], "b")]
+    for t in (0, 5, 10, 15):
+        out += [line(x0, y(t), x1, y(t)), text(x0 - 6, y(t) + 4, t, "m", "end")]
+    out += [f'<path d="{"".join(f"M{x(i):.1f} {y(0):.1f}V{y(r[1]):.1f}" for i, r in enumerate(rows) if r[1] > .4)}" class="lpale" stroke-width="1.6" fill="none"/>']
+    steps, last = [], None
+    for i, r in enumerate(rows):
+        if r[2] != last:
+            steps += ([(x(i), y(last))] if last is not None else []) + [(x(i), y(r[2]))]
+            last = r[2]
+    out.append(path(steps + [(x1, y(last))], "lsignal"))
+    for i, r in enumerate(rows):
+        if r[0] in d["labels"]:
+            out.append(text(x(i), base + 18, d["labels"][r[0]], "m", "middle"))
+    out += [text(x(int(.52 * len(rows))), y(10.6), "99% limit from the last 250 days", "", "middle")]
+    return svg(base + 24, d["alt"], out)
+
+
+def lines(d):
+    """Two chances against price."""
+    x0, x1, top, base = 42, W - 14, 42, 206
+    prices = d["price"]
+    x = lambda p: x0 + (p - prices[0]) / (prices[-1] - prices[0]) * (x1 - x0)
+    y = lambda v: base - v / 100 * (base - top)
+    out = [text(0, 15, d["title"], "b")]
+    for t in (0, 25, 50, 75, 100):
+        out += [line(x0, y(t), x1, y(t)), text(x0 - 6, y(t) + 4, f"{t}%", "m", "end")]
+    out += [path([(x(p), y(v)) for p, v in zip(prices, d["reach"])], "lblue"), path([(x(p), y(v)) for p, v in zip(prices, d["lose"])], "lsignal")]
+    for p in d["ticks"]:
+        out.append(text(x(p), base + 18, f"${p}M", "m", "middle"))
+    for label, p, v, dy in d["notes"]:
+        out.append(text(x(p), y(v) + dy, label, "", "middle"))
+    return svg(base + 24, d["alt"], out)
+
+
+def dots(d):
+    """Change in log loss against a default forest, one row per dataset."""
+    x0, x1, step = 104, W - 14, 17
+    low, high = d["range"]
+    x = lambda v: x0 + (v - low) / (high - low) * (x1 - x0)
+    top, base = 34, 34 + step * len(d["rows"])
+    out = [text(0, 15, d["title"], "b"), line(x(0), top - 4, x(0), base)]
+    for i, (name, weights, tuned) in enumerate(d["rows"]):
+        y = top + step * i + 7
+        out += [text(x0 - 10, y + 4, name, "m", "end"), line(x(min(weights, tuned)), y, x(max(weights, tuned)), y),
+                f'<circle cx="{x(tuned):.1f}" cy="{y}" r="4.8" class="pale"/>', f'<circle cx="{x(weights):.1f}" cy="{y}" r="4.8" class="blue"/>']
+    for t in d["ticks"]:
+        out.append(text(x(t), base + 18, f"{t}%" if t else "same loss", "m", "middle"))
+    return svg(base + 24, d["alt"], out)
+
+
+def districts(d):
+    """Districts shaded by the median asking price; grey where there are fewer than five prices."""
+    out, top, h = [text(0, 15, d["title"], "b")], 26, d["height"]
+    out.append(f'<svg y="{top}" width="{W}" height="{h}" viewBox="0 0 {W} {h}">')  # the inner drawing cuts off the rural districts
+    for name, value, shape in d["shapes"]:
+        shade = "none" if value is None else f"s{1 + (value >= 100) + (value >= 150) + (value >= 200)}"
+        out.append(f'<path d="{shape}" class="area {shade}"/>')
+    for label, value, x, y, cls, *lead in d["labels"]:
+        if lead:
+            out.append(line(*lead, "lead"))
+        out += [text(x, y, label, f"map {cls}", "middle"), text(x, y + 13, value, f"map b {cls}", "middle")]
+    out.append("</svg>")
+    return svg(h + top, d["alt"], out)
+
+
+DRAW = {"hcmc": districts, "readmission": readmission, "email": intervals, "var": var, "dallas": lines, "dirichlet": dots}
+
+if __name__ == "__main__":
+    page = (ROOT / "index.html").read_text(encoding="utf-8")
+    for name, draw in DRAW.items():
+        page, n = re.subn(rf"(<!-- figure:{name} -->).*?(<!-- /figure -->)", lambda m: m[1] + draw(DATA[name]) + m[2], page, flags=re.S)
+        print(f"{name}: {n} placed")
+    (ROOT / "index.html").write_text(page, encoding="utf-8", newline="\n")

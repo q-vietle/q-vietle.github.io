@@ -37,17 +37,17 @@
 <p><a href="../../index.html">Quoc Viet Le</a></p>
 <main>
 <h1>Should an investor buy this Dallas apartment building?</h1>
-<p><strong>Not at the asking price of $38.0 million.</strong> Rents in Dallas are forecast to stay flat over the next year, so the income does not support that price. For a return of 10% a year, a buyer should pay at most <strong>$33.3 million</strong>.</p>
+<p><strong>Not at the asking price of $38.0 million.</strong> Rents in Dallas are forecast to stay flat over the next year, so the income does not support that price. I would offer at most <strong>$28.4 million</strong>, the highest price with a 75% chance of a 10% return a year.</p>
 <ul class="facts">
   <li><b>2.7%</b> yearly return at the asking price; the target is 10%</li>
   <li><b>29%</b> chance of reaching the target at that price</li>
-  <li><b>$28.3 million</b> highest price for a 75% chance</li>
+  <li><b>$33.3 million</b> price with a 50% chance, the base case of the calculator</li>
 </ul>
 <p class="line"><a href="memo.pdf">Two-page memo (PDF)</a><a href="https://github.com/q-vietle/dallas-apartment-investment" target="_blank" rel="noopener">Code</a></p>
-<p class="meta">The building is a made-up typical case with 200 units. The market data are real.</p>
+<p class="meta">This is a hypothetical case study: a building with 200 units and assumed terms. The market data are real.</p>
 
 <h2>Try your own assumptions</h2>
-<p>Change any number to see the highest price a buyer could pay. The buyer borrows 60% of the price.</p>
+<p>Change any number to see the highest price that returns the target if rents follow the forecast. It leaves no margin for a forecast that is wrong, so it is higher than my offer. The buyer borrows 60% of the price.</p>
 <form id="terms" onsubmit="return false">
 <label>Rent per unit / month<input name="rent" type="number" min="1" max="100000" required step="any" value="1600"></label>
 <label>Occupancy (%)<input name="occ" type="number" min="0" max="100" required step="any" value="94"></label>
@@ -65,18 +65,18 @@
 <section><table><thead><tr><th>Exit cap</th><th>Sale price</th><th>Limit from target return</th><th>Limit from lender</th><th>Highest price</th></tr></thead><tbody id="sensitivity"></tbody></table></section>
 <p style="margin-top:1em">The highest price is the lower of two limits: the return the buyer wants, and the income the lender requires to cover the loan.</p>
 <h2>Where do rents look stronger?</h2>
-<p>Atlanta has the best forecast of the six cities I compared, and far fewer new apartments are being approved there than at the peak. All the forecasts are uncertain: the 80% ranges are about 13 points wide.</p>
+<p>Atlanta has the best forecast of the six cities I compared, and far fewer new apartments are being approved there than at the peak. All the forecasts are uncertain: the 80% ranges are almost 14 points wide.</p>
 <section><table><thead><tr><th>City</th><th>Average rent</th><th>Rent forecast, 12 months</th><th>80% range</th><th>Building permits vs. peak</th></tr></thead><tbody>
-<tr><td>Atlanta</td><td>$1,628</td><td>+1.6%</td><td>−3.3% to +10.2%</td><td>−45%</td></tr>
-<tr><td>Charlotte</td><td>$1,534</td><td>+0.6%</td><td>−4.4% to +9.1%</td><td>−49%</td></tr>
-<tr><td>Phoenix</td><td>$1,497</td><td>+0.4%</td><td>−4.6% to +9.0%</td><td>−40%</td></tr>
-<tr><td><strong>Dallas</strong></td><td>$1,477</td><td>0.0%</td><td>−5.0% to +8.5%</td><td>−33%</td></tr>
-<tr><td>Houston</td><td>$1,388</td><td>−0.5%</td><td>−5.5% to +8.0%</td><td>−64%</td></tr>
-<tr><td>Austin</td><td>$1,433</td><td>−0.7%</td><td>−5.7% to +7.9%</td><td>−66%</td></tr>
+<tr><td>Atlanta</td><td>$1,628</td><td>+1.7%</td><td>−3.3% to +10.4%</td><td>−45%</td></tr>
+<tr><td>Charlotte</td><td>$1,534</td><td>+0.5%</td><td>−4.5% to +9.2%</td><td>−49%</td></tr>
+<tr><td>Phoenix</td><td>$1,497</td><td>+0.4%</td><td>−4.6% to +9.1%</td><td>−40%</td></tr>
+<tr><td><strong>Dallas</strong></td><td>$1,477</td><td>0.0%</td><td>−5.0% to +8.6%</td><td>−33%</td></tr>
+<tr><td>Houston</td><td>$1,388</td><td>−0.6%</td><td>−5.5% to +8.1%</td><td>−64%</td></tr>
+<tr><td>Austin</td><td>$1,433</td><td>−0.7%</td><td>−5.6% to +8.0%</td><td>−66%</td></tr>
 </tbody></table></section>
 <h2>Can the forecast be trusted?</h2>
-<p>Partly. I repeated it for every month since 2018, each time using only data already published. It beats each city's historical average. It does not beat the plainest guess, that rents stay the same, except during the boom of 2021 and 2022. Since then it has been about two points too high for Dallas, so the building may be worth less than shown here. The 80% ranges held the true result about 64% of the time.</p>
-<p>Built with Python (statistical and machine-learning forecasts), PostgreSQL and a Streamlit dashboard. Data come from Zillow, the Census Bureau, the Bureau of Labor Statistics and FRED.</p>
+<p>Partly. I repeated it for every month since 2018, each time using only data already published. It beats each city's historical average. Against the plainest guess, that rents stay the same, it did better in four of the eight years, and the overall advantage could be chance. Since mid-2022 it has been about two points too high for Dallas, so the building may be worth less than shown here. The 80% ranges held the true result about 65% of the time.</p>
+<p>Built with Python (statistical and machine-learning forecasts) and a Streamlit dashboard. Data come from Zillow, the Census Bureau, the Bureau of Labor Statistics and FRED.</p>
 <details><summary>Assumptions behind the calculator</summary>
 <p>The buyer holds the building for five years. Rents follow my forecast for Dallas. Operating costs and a yearly reserve of $300 per unit grow 3% a year. The loan costs 6.75% and is repaid over 30 years. Buying costs 1.5% of the price and selling costs 2%. The lender requires income of at least 1.25 times the loan payments in every year. The sale price is year 6 income divided by the exit cap. This is an illustration, not investment advice.</p></details>
 </main>
@@ -84,7 +84,7 @@
 
 <script>
 function valueDeal({rent,occ,expenses,cap,hurdle,price}){
-  const path=[1600,1599.6034567974689,1631.4298062087778,1670.8697068192985,1712.7671502705805,1756.0389095437067];
+  const path=[1600.0,1599.4088511226803,1631.189679855633,1670.614823991417,1712.5039505893646,1755.7686460127234];
   const annual=rent*200*12*occ/100, r=.0675/12, k=12*r/(1-(1+r)**-360);
   const bal=((1+r)**360-(1+r)**60)/((1+r)**360-1);
   const rows=path.map((v,i)=>{
