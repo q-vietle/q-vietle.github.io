@@ -3,278 +3,140 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Quoc Viet Le | M.S. Statistics, UW&ndash;Madison</title>
-  <meta name="description" content="Portfolio of Quoc Viet Le (Viet Le), statistician with an M.S. in Statistics from the University of Wisconsin-Madison.">
-  <meta property="og:title" content="Quoc Viet Le | M.S. Statistics, UW-Madison">
-  <meta property="og:description" content="Portfolio of Quoc Viet Le, statistician with an M.S. in Statistics from the University of Wisconsin-Madison.">
+  <title>Quoc Viet Le | Statistics</title>
+  <meta name="description" content="Quoc Viet Le (Viet Le), M.S. in Statistics, University of Wisconsin-Madison. Publications, teaching and project demos.">
+  <meta property="og:title" content="Quoc Viet Le | Statistics">
+  <meta property="og:description" content="Publications, teaching and project demos.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://q-vietle.github.io/">
-  <meta name="theme-color" content="#0a4560">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232563eb'/%3E%3Ctext x='32' y='42' font-family='Georgia,serif' font-size='28' font-weight='700' text-anchor='middle' fill='white'%3EQL%3C/text%3E%3C/svg%3E">
-  <script>
-    // Runs before first paint: enables JS-only styles and applies the saved theme (no flash).
-    document.documentElement.classList.add('js');
-    try {
-      var t = localStorage.getItem('theme');
-      if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t);
-    } catch (e) {}
-  </script>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231a4f8b'/%3E%3Ctext x='32' y='42' font-family='Georgia,serif' font-size='28' font-weight='700' text-anchor='middle' fill='white'%3EQL%3C/text%3E%3C/svg%3E">
   <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>
+<div class="page">
 
-<div class="progress" id="progress" aria-hidden="true"></div>
+  <header class="intro">
+    <h1>Quoc Viet Le</h1>
+    <p class="role">M.S. in Statistics, University of Wisconsin&ndash;Madison</p>
+    <p class="line">
+      <a href="mailto:quocvietlework@gmail.com">quocvietlework@gmail.com</a>
+      <a href="https://scholar.google.com/citations?user=9KMALWIAAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar</a>
+      <a href="https://github.com/q-vietle" target="_blank" rel="noopener">GitHub</a>
+    </p>
+    <nav class="line" aria-label="Sections">
+      <a href="#publications">Publications</a>
+      <a href="#teaching">Teaching</a>
+      <a href="#demos">Project demos</a>
+    </nav>
+  </header>
 
-<header class="site-header">
-  <nav class="nav container" aria-label="Main">
-    <a class="brand" href="#top">Quoc Viet Le</a>
-    <ul class="nav-links" id="nav-links">
-      <li><a href="#about">About</a></li>
-      <li><a href="#publications">Publications</a></li>
-      <li><a href="#research">Research</a></li>
-      <li><a href="#teaching">Teaching</a></li>
-      <li><a href="notes/index.html">Notes</a></li>
-      <li><a href="projects/index.html">Projects</a></li>
-      <li><a href="#contact">Contact</a></li>
-    </ul>
-    <div class="nav-tools">
-      <button class="icon-btn" id="theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
-        <span class="icon-sun" aria-hidden="true">☀</span><span class="icon-moon" aria-hidden="true">☾</span>
-      </button>
-      <button class="icon-btn menu-btn" id="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">
-        <span aria-hidden="true">☰</span>
-      </button>
-    </div>
-  </nav>
-</header>
-
-<main id="top">
-
-  <!-- Hero -->
-  <section class="hero">
-    <canvas id="hero-canvas" aria-hidden="true"></canvas>
-    <p class="tank-hint" id="tank-hint" aria-hidden="true">Click to drop a fuel cell, or poke a bot to chat</p>
-    <div class="container hero-inner">
-      <div class="avatar" aria-hidden="true">QL</div>
-      <div>
-        <p class="eyebrow">M.S. in Statistics</p>
-        <h1>Quoc Viet Le</h1>
-        <p class="lead">University of Wisconsin&ndash;Madison &middot; December 2026</p>
-        <p class="hero-actions">
-          <a class="btn btn-primary" href="projects/index.html">View projects</a>
-          <a class="btn" href="https://github.com/q-vietle" target="_blank" rel="noopener">GitHub</a>
-          <a class="btn" href="#contact">Get in touch</a>
-        </p>
-      </div>
-    </div>
-  </section>
-
-  <!-- About -->
-  <section id="about" class="section">
-    <div class="container reveal">
+  <main>
+    <section class="section" id="about">
       <h2>About</h2>
-      <p class="about-lead">
-        I hold an M.S. in Statistics from the University of Wisconsin&ndash;Madison (December 2026) and a B.S. in Mathematics (Departmental Honors) from the University of Kansas.
-        My work spans research on ensemble learning, statistical consulting with real research groups, and applied predictive modeling, time series and experimental design in R and Python.
-      </p>
-      <ol class="interests">
-        <li>
-          <h3>Ensemble learning: how randomization helps</h3>
-          <p>With Prof. Joonha Park, I study how the randomness used to build ensembles (how training sets are resampled and how trees are randomized) affects predictive performance, through large simulation studies, Dirichlet resampling for bagging, and a framework that compares feature, row and depth randomization.</p>
-        </li>
-        <li>
-          <h3>Statistical consulting and experimental design</h3>
-          <p>In the STAT 998 consulting clinic I take a client&rsquo;s question and raw data to a written report: data checks, clarifying questions, methods that fit the study design (randomized block designs, repeated measures, shape data, paired high-dimensional data, image data), and reproducible R reports that non-statisticians can act on.</p>
-        </li>
-        <li>
-          <h3>Machine learning for science</h3>
-          <p>With Prof. Peter Chien, I am developing Bayesian optimization that uses gradient information to fit machine learning interatomic potentials, benchmarked on the SuperSalt molten-salt dataset.</p>
-        </li>
-      </ol>
-      <ul class="tags">
-        <li>Ensemble learning</li><li>Predictive modeling</li><li>Experimental design</li><li>Statistical consulting</li><li>Bayesian optimization</li><li>Time series</li><li>Reproducible analysis</li>
-      </ul>
+      <div>
+        <p>I hold an M.S. in Statistics from the University of Wisconsin&ndash;Madison. I study how resampling and randomization affect random forests and other ensembles, with <a href="https://math.ku.edu/people/joonha-park-0" target="_blank" rel="noopener">Joonha Park</a> at the University of Kansas. I also work with <a href="https://stat.wisc.edu/staff/chien-peter/" target="_blank" rel="noopener">Peter Chien</a> on Bayesian optimization that uses gradient information. Before Madison, I studied mathematics at the University of Kansas.</p>
+        <p><strong>Research interests:</strong> ensemble learning, resampling methods, Bayesian optimization, experimental design.</p>
+        <p>I am open to full-time roles in statistics and data science from January 2027, and to research collaboration.</p>
+      </div>
+    </section>
 
-      <h3 class="sub">Education</h3>
-      <ul class="rows">
-        <li><span class="year">Dec 2026</span><div>
-          <p class="pub-title">M.S. Statistics, University of Wisconsin&ndash;Madison</p>
-          <p class="meta">GPA 3.61/4.00</p>
-          <p class="meta">Coursework: Mathematical Statistics; Linear Models; Experimental Design; Missing Data; Probability/Measure Theory; Stochastic Processes; Foundations of Machine Learning; Reinforcement Learning; Generative AI; Conformal Prediction; Computer Vision; Geometric/Topological Analysis; Statistical Consulting.</p></div></li>
-        <li><span class="year">May 2024</span><div>
-          <p class="pub-title">B.S. Mathematics, Departmental Honors, The University of Kansas</p>
-          <p class="meta">GPA 3.69/4.00</p>
-          <p class="meta">Coursework: Mathematical Analysis (graduate); Linear Algebra (graduate); Statistical Learning (graduate); Regression Analysis; Time Series Analysis; Partial Differential Equations; Data Structures; Programming in Python.</p></div></li>
-      </ul>
+    <section class="section" id="education">
+      <h2>Education</h2>
+      <div>
+        <ul class="dated">
+          <li><span>M.S. in Statistics, University of Wisconsin&ndash;Madison</span><span class="meta">2026</span></li>
+          <li><span>B.S. in Mathematics, Departmental Honors, University of Kansas</span><span class="meta">2024</span></li>
+        </ul>
+      </div>
+    </section>
 
-      <h3 class="sub">Skills</h3>
-      <ul class="rows">
-        <li><span class="year">Programming</span><div><p class="meta">Python, R, SQL (PostgreSQL/PostGIS), C++, MATLAB, JavaScript, Haskell, HTML/CSS</p></div></li>
-        <li><span class="year">Python</span><div><p class="meta">pandas, NumPy, SciPy, scikit-learn, statsmodels, matplotlib, PyTorch, TensorFlow, OpenCV, Pydantic, BeautifulSoup, PyArrow, H3, pytest</p></div></li>
-        <li><span class="year">R</span><div><p class="meta">tidyverse (dplyr, tidyr, ggplot2), R Markdown, glmnet, ranger, XGBoost, gbm, SHAP, lme4/nlme</p></div></li>
-        <li><span class="year">Tools</span><div><p class="meta">Git/GitHub, Docker, PostgreSQL/PostGIS, Ollama (local LLMs, e.g. Qwen2.5)</p></div></li>
-        <li><span class="year">Methods</span><div><p class="meta">Regression (linear, logistic, penalized), mixed models, ensemble methods (random forests, bagging, boosting), Bayesian inference and optimization, MCMC/Gibbs sampling, Monte Carlo simulation, bootstrap and permutation tests, multiple-testing adjustment, cross-validation, time series (ARMA, change-point detection, interrupted time series), experimental design, geometric morphometrics, conformal prediction, model interpretation (SHAP), numerical solvers (Newton&ndash;Raphson, Newton&ndash;Krylov)</p></div></li>
-        <li><span class="year">Languages</span><div><p class="meta">English (fluent), Vietnamese (fluent)</p></div></li>
-      </ul>
-    </div>
-  </section>
+    <section class="section" id="publications">
+      <h2>Publications</h2>
+      <div>
+        <ol class="items">
+          <li>
+            <h3>Improving the Predictive Performance of Bootstrap Aggregating by Dirichlet Resampling</h3>
+            <p><strong>Quoc Viet Le</strong> and Joonha Park. Preprint, 2026.</p>
+            <p class="line"><a href="https://arxiv.org/abs/2609.21454" target="_blank" rel="noopener">arXiv:2609.21454</a><a href="https://github.com/q-vietle/dirichlet_forest" target="_blank" rel="noopener">Code</a></p>
+          </li>
+          <li>
+            <h3>Improved Critical Drift Estimates for the Frog Model on Trees</h3>
+            <p>Polymath Jr. (group author; <strong>contributing author</strong>). <em>Electronic Communications in Probability</em>, 29, 1&ndash;14, 2024.</p>
+            <p class="line"><a href="https://doi.org/10.1214/24-ECP606" target="_blank" rel="noopener">doi:10.1214/24-ECP606</a></p>
+          </li>
+          <li>
+            <h3>How Randomization Improves Ensemble Learning</h3>
+            <p><strong>Quoc Viet Le</strong> and Joonha Park. In preparation.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
 
-  <!-- Publications -->
-  <section id="publications" class="section alt">
-    <div class="container reveal">
-      <h2>Publications &amp; Presentations</h2>
-      <ol class="pubs">
-        <li>
-          <span class="year">2026</span>
-          <div>
-            <p class="pub-title">Improving the Predictive Performance of Bootstrap Aggregating by Dirichlet Resampling</p>
-            <p class="meta"><strong>Quoc Viet Le</strong>, Joonha Park. <em>Preprint</em></p>
-            <p class="links"><a href="https://arxiv.org/abs/2609.21454" target="_blank" rel="noopener">arXiv:2609.21454</a></p>
-          </div>
-        </li>
-        <li>
-          <span class="year">In prep.</span>
-          <div>
-            <p class="pub-title">How randomization improves ensemble learning</p>
-            <p class="meta"><strong>Quoc Viet Le</strong>, Joonha Park. <em>Manuscript in preparation</em></p>
-          </div>
-        </li>
-        <li>
-          <span class="year">2024</span>
-          <div>
-            <p class="pub-title">Improved critical drift estimates for the frog model on trees</p>
-            <p class="meta">Polymath Jr. (group author; contributing author). <em>Electronic Communications in Probability</em>, 29, 1&ndash;14.</p>
-            <p class="links"><a href="https://doi.org/10.1214/24-ECP606" target="_blank" rel="noopener">doi:10.1214/24-ECP606</a></p>
-          </div>
-        </li>
-      </ol>
-      <h3 class="sub">Presentations &amp; workshops</h3>
-      <ul class="rows">
-        <li><span class="year">Jan 2024</span><div><p class="pub-title">Improved critical drift estimates for the frog model on trees</p><p class="meta">Joint Mathematics Meetings, San Francisco, CA</p></div></li>
-        <li><span class="year">Spring 2024</span><div><p class="pub-title">Dependent Sampling Forest</p><p class="meta">Departmental Honors presentation, Department of Mathematics, University of Kansas</p></div></li>
-        <li><span class="year">Summer 2023</span><div><p class="pub-title">Participant, <em>Cell to Datum: How We Interpret Biological Structures Using Mathematics</em></p><p class="meta">One-week undergraduate workshop on bioinformatics and computational biology, Southeast Center for Mathematics and Biology, Georgia Tech</p></div></li>
-      </ul>
-    </div>
-  </section>
+    <section class="section" id="talks">
+      <h2>Talks</h2>
+      <div>
+        <ul class="dated">
+          <li><span><em>Dependent Sampling Forest</em>, Departmental Honors presentation, University of Kansas</span><span class="meta">Spring 2024</span></li>
+          <li><span><em>Improved Critical Drift Estimates for the Frog Model on Trees</em>, Joint Mathematics Meetings, San Francisco</span><span class="meta">Jan 2024</span></li>
+        </ul>
+      </div>
+    </section>
 
-  <!-- Research & consulting experience -->
-  <section id="research" class="section">
-    <div class="container reveal">
-      <h2>Research &amp; Consulting Experience</h2>
-      <ul class="rows">
-        <li><span class="year">Sep 2026 &ndash; present</span><div>
-          <p class="pub-title">Statistical Consultant, STAT 998 (course-based consulting clinic)</p>
-          <p class="meta">University of Wisconsin&ndash;Madison &middot; 8 client projects in ecology, agronomy, entomology, fisheries, genomics, nutrition epidemiology and public health</p>
-          <ul class="bul">
-            <li><strong>Agronomy (net ecosystem carbon balance):</strong> analysed a randomized complete block design (3 blocks &times; 6 treatments, 18 plots) with nested gas sub-sampling; compared fixed vs. random block models, used orthogonal contrasts and an outlier-review workflow, and reported honestly that no practice could be reliably ranked.</li>
-            <li><strong>Entomology (ice-crawler shape vs. genetics):</strong> 143 specimens, 35 landmarks, 41 sites; Procrustes ANOVA/MANOVA and permutation tests with Holm adjustment across 22 genetic groups; leave-site-out classifiers showed the accuracy gain from location (about 67.8% to 85.3%) came back down when whole sites were withheld.</li>
-            <li><strong>Fisheries (fish age from spine photos):</strong> found before any modeling that ring marks drawn on the photos matched the consensus age for 71% of fish, and planned training on mark-free image quarters.</li>
-            <li><strong>Other clients:</strong> mixed models and permutation tests with temporal correlation for 266 howler-monkey trail surveys; adjusted logistic regression with confidence intervals on NHANES; paired per-transcript tests and F-tests on 45,101 transcripts; one value per animal for repeated-image copepod data; a reproducible audit of published COVID-19 estimates.</li>
-          </ul></div></li>
-        <li><span class="year">Ongoing</span><div>
-          <p class="pub-title">Bayesian Optimization with Gradients for ML Interatomic Potentials</p>
-          <p class="meta">Graduate research with Prof. Peter Chien, Department of Statistics, UW&ndash;Madison</p>
-          <ul class="bul">
-            <li>Developing Bayesian optimization that exploits gradient information to fit machine learning interatomic potentials, aimed at the scale of the largest MLIP fit to date (Meta&rsquo;s EquiformerV2 trained on OMat24), with smaller OMat24 subsets for development.</li>
-            <li>Benchmarking on the SuperSalt molten-salt dataset and comparing against other MLIP families, including GRACE and kernel-based GAP.</li>
-          </ul></div></li>
-        <li><span class="year">Fall 2023 &ndash; present</span><div>
-          <p class="pub-title">Randomization and Resampling in Ensemble Learning</p>
-          <p class="meta">Research collaboration with Prof. Joonha Park, Department of Mathematics, University of Kansas</p>
-          <ul class="bul">
-            <li><strong>Dependent Sampling Forest</strong> (honors thesis, 2023&ndash;2024): an ensemble whose learners&rsquo; training sets come from dependent sampling, to reduce correlation among learners; received the Undergraduate Research Award.</li>
-            <li><strong>Dirichlet Resampling for Bootstrap Aggregating</strong> (2026): proposed Dirichlet resampling as an alternative to bootstrap resampling in bagging; co-authored preprint <a href="https://arxiv.org/abs/2609.21454" target="_blank" rel="noopener">arXiv:2609.21454</a>.</li>
-            <li><strong>How randomization improves ensemble learning</strong> (manuscript in preparation): a framework placing feature, row and depth randomization on one plane of mean tree error vs. ensemble error, with a bootstrap test of whether their curves coincide.</li>
-            <li>Simulation study of 120 dataset&ndash;noise conditions and about 150,000 fitted forests: row and depth randomization are not interchangeable (curves differ in 69% of conditions), and on hidden-pattern data feature subsampling beats bagging by 29.7% vs. 1.5% on a matched control (95% CI for the difference 26.6&ndash;28.7), with a bias&ndash;variance decomposition tracing the gain mainly to lower squared bias.</li>
-          </ul></div></li>
-        <li><span class="year">Summer 2023</span><div>
-          <p class="pub-title">Improved Critical Drift Estimates for the Frog Model on Trees</p>
-          <p class="meta">Volunteer research assistant, Polymath Jr. (collaborative research program for undergraduates)</p>
-          <ul class="bul">
-            <li>Wrote simulation code for the frog model on trees and used it to estimate the empirical distribution of parent-node visits, as a check on the frog-star model computations.</li>
-            <li>Simplified the numerical computation of the frog-star model, a non-recursive, Poisson-distributed variant of the frog model.</li>
-            <li>Published in <em>Electronic Communications in Probability</em> (2024); presented at the Joint Mathematics Meetings, January 2024.</li>
-          </ul></div></li>
-        <li><span class="year">Summer 2021</span><div>
-          <p class="pub-title">Distributional Welfare Effects of Inflation under an Endogenous Search Model</p>
-          <p class="meta">Research assistant to Van Nguyen (now Assistant Professor of Economics, Lawrence University)</p>
-          <ul class="bul">
-            <li>Formulated a heterogeneous-agent model with endogenous search; its equilibrium conditions form a high-dimensional system of coupled nonlinear equations, including ODEs.</li>
-            <li>Solved the equilibrium with Newton-type solvers (Newton&ndash;Raphson, Newton&ndash;Krylov), enabling welfare comparisons across agent types.</li>
-          </ul></div></li>
-      </ul>
-    </div>
-  </section>
-
-  <!-- Teaching -->
-  <section id="teaching" class="section alt">
-    <div class="container reveal">
+    <section class="section" id="teaching">
       <h2>Teaching</h2>
-      <ul class="rows">
-        <li><span class="year">Aug 2024 &ndash; present</span><div>
-          <p class="pub-title">Graduate Teaching Assistant, Department of Statistics, UW&ndash;Madison</p>
-          <ul class="bul"><li>Lead 3 discussion sections per semester (75 students): review lecture topics and walk students through writing the R code for them, and help them check whether their statistical reasoning holds up.</li>
-          <li><strong>STAT 340</strong> Data Science Modeling II (Fall 2026): Monte Carlo simulation, hypothesis testing, bootstrap, linear and logistic regression, cross-validation.</li>
-          <li><strong>STAT 371</strong> Applied Statistics for the Life Sciences (Fall 2024 &ndash; Spring 2026): exploratory data analysis, probability, confidence intervals, sample size, two-sample inference (t-tests), ANOVA, experimental design, linear regression.</li></ul></div></li>
-        <li><span class="year">Jan 2021 &ndash; May 2024</span><div>
-          <p class="pub-title">Grader, Department of Mathematics, University of Kansas</p>
-          <p class="meta">MATH 500 Real Analysis, 558 Introductory Modern Algebra, 590 Advanced Linear Algebra; MATH 104 Precalculus, 125/126/127 Calculus I&ndash;III, 220 Applied Differential Equations, 290 Elementary Linear Algebra</p></div></li>
-        <li><span class="year">Aug 2022 &ndash; Jul 2023</span><div>
-          <p class="pub-title">TRIO Tutor, Center for Educational Opportunity Programs, University of Kansas</p>
-          <p class="meta">MATH 365 Elementary Statistics; MATH 125/126/127 Calculus I&ndash;III</p></div></li>
-      </ul>
-    </div>
-  </section>
+      <div>
+        <h3>University of Wisconsin&ndash;Madison, Graduate Teaching Assistant</h3>
+        <ul class="dated">
+          <li><span>STAT 340: Data Science Modeling II</span><span class="meta">Fall 2026</span></li>
+          <li><span>STAT 371: Applied Statistics for the Life Sciences</span><span class="meta">Fall 2024 &ndash; Spring 2026</span></li>
+        </ul>
+        <h3>University of Kansas, Grader and TRIO Tutor</h3>
+        <ul class="dated">
+          <li><span>Grader: Real Analysis, Introductory Modern Algebra, Advanced Linear Algebra, Applied Differential Equations, Elementary Linear Algebra, Calculus I&ndash;III, Precalculus</span><span class="meta">2021 &ndash; 2024</span></li>
+          <li><span>Tutor: Elementary Statistics, Calculus I&ndash;III</span><span class="meta">2022 &ndash; 2023</span></li>
+        </ul>
+      </div>
+    </section>
 
-  <!-- Awards -->
-  <section id="awards" class="section">
-    <div class="container reveal">
-      <h2>Awards &amp; Honors</h2>
-      <ul class="rows">
-        <li><span class="year">Spring 2024</span><div><p class="pub-title">Departmental Honors in Mathematics</p><p class="meta">University of Kansas</p></div></li>
-        <li><span class="year">Oct 2023</span><div><p class="pub-title">Undergraduate Research Award ($1,000)</p><p class="meta">Department of Mathematics, University of Kansas</p></div></li>
-        <li><span class="year">Apr 2023</span><div><p class="pub-title">First Place, Kansas Collegiate Mathematics Competition</p></div></li>
-        <li><span class="year">Apr 2023</span><div><p class="pub-title">Black-Babcock/Rashleigh Family Mathematics Department Scholarship</p><p class="meta">University of Kansas</p></div></li>
-        <li><span class="year">Jan 2023</span><div><p class="pub-title">Member, Upsilon Pi Epsilon</p><p class="meta">Computer Science Honor Society</p></div></li>
-        <li><span class="year">Apr 2022</span><div><p class="pub-title">Charles Hobbs Mathematics Department Scholarship</p><p class="meta">University of Kansas</p></div></li>
-      </ul>
-    </div>
-  </section>
+    <section class="section" id="demos">
+      <h2>Project demos</h2>
+      <div>
+        <ul class="demos">
+          <li>
+            <a href="projects/hcmc-map/index.html" tabindex="-1" aria-hidden="true"><img src="projects/hcmc-map/preview.jpg" loading="lazy" alt=""></a>
+            <div>
+              <h3><a href="projects/hcmc-map/index.html">Ho Chi Minh City price map</a></h3>
+              <p>An interactive map of asking prices for land, houses and apartments, with an estimate for each property.</p>
+            </div>
+          </li>
+          <li>
+            <a href="projects/dallas-underwriting/index.html" tabindex="-1" aria-hidden="true"><img src="projects/dallas-underwriting/preview.png" loading="lazy" alt=""></a>
+            <div>
+              <h3><a href="projects/dallas-underwriting/index.html">Dallas apartment calculator</a></h3>
+              <p>Change the rent, costs or target return and see the highest price a buyer could pay.</p>
+            </div>
+          </li>
+          <li>
+            <a href="projects/king-county/index.html" tabindex="-1" aria-hidden="true"><img src="projects/king-county/preview.jpg" loading="lazy" alt=""></a>
+            <div>
+              <h3><a href="projects/king-county/index.html">King County house prices</a></h3>
+              <p>A report on 21,613 sales: data checks, seven models compared, and what drives the predicted price.</p>
+            </div>
+          </li>
+          <li>
+            <a href="projects/vaccine-sentiment/index.html" tabindex="-1" aria-hidden="true"><img src="projects/vaccine-sentiment/preview.png" loading="lazy" alt=""></a>
+            <div>
+              <h3><a href="projects/vaccine-sentiment/index.html">Vaccine sentiment on Twitter</a></h3>
+              <p>A report on how opinion about three vaccines changed over 2020 and 2021, and how far it can be forecast.</p>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </section>
+  </main>
 
-  <!-- Contact -->
-  <section id="contact" class="section alt">
-    <div class="container reveal">
-      <h2>Contact</h2>
-      <p>Open to full-time roles in statistics and data science starting January 2027, and to research collaboration. The best way to reach me is by email.</p>
-      <ul class="contact-list">
-        <li>
-          <strong>Email</strong>
-          <span class="email-row">
-            <a id="email-link" href="mailto:quocvietlework@gmail.com">quocvietlework@gmail.com</a>
-            <button class="copy-btn" id="copy-email" type="button">Copy</button>
-            <span class="sr-only" id="copy-status" role="status" aria-live="polite"></span>
-          </span>
-        </li>
-        <li><strong>Google Scholar</strong><a href="https://scholar.google.com/citations?user=9KMALWIAAAAJ&amp;hl=en" target="_blank" rel="noopener">scholar.google.com/citations</a></li>
-        <li><strong>GitHub</strong><a href="https://github.com/q-vietle" target="_blank" rel="noopener">github.com/q-vietle</a></li>
-        <li><strong>Affiliation</strong><span>Department of Statistics, University of Wisconsin&ndash;Madison</span></li>
-      </ul>
-    </div>
-  </section>
+  <footer>&copy; 2026 Quoc Viet Le</footer>
 
-</main>
-
-<footer class="site-footer">
-  <div class="container">
-    <p>&copy; 2026 Quoc Viet Le. All rights reserved.</p>
-    <p><a href="#top">Back to top &uarr;</a></p>
-  </div>
-</footer>
-
-<button class="to-top" id="to-top" type="button" aria-label="Back to top" title="Back to top">↑</button>
-
-<script src="assets/js/main.js" defer></script>
-<script src="assets/js/aquarium.js" defer></script>
-<script src="assets/js/submarine.js" defer></script>
+</div>
 </body>
 </html>

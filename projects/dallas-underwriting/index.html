@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dallas apartment calculator | Quoc Viet Le</title>
+  <meta name="description" content="Change the assumptions and see the highest price a buyer could pay for a 200-unit Dallas apartment building.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231a4f8b'/%3E%3Ctext x='32' y='42' font-family='Georgia,serif' font-size='28' font-weight='700' text-anchor='middle' fill='white'%3EQL%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../assets/css/style.css">
+  <style>
+    h1 { margin-bottom: .5em; }
+    form { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; margin: 1.4em 0 1em; }
+    label { font-size: .95rem; color: var(--muted); display: flex; flex-direction: column; justify-content: space-between; gap: 4px; }
+    input, .actions button { font: inherit; font-size: 1rem; padding: 7px 10px; color: var(--text); background: var(--bg); border: 1px solid var(--border); border-radius: 3px; }
+    input { width: 100%; }
+    .actions { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 1.4em; }
+    .actions button { cursor: pointer; background: var(--soft); }
+    .actions button:hover { border-color: var(--accent); }
+    output { display: block; padding: 14px 18px; background: var(--soft); border-left: 3px solid var(--accent); font-size: 1.25rem; font-weight: 600; }
+    #detail { margin: .8em 0 1.2em; }
+    form ~ section { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; font-size: .95rem; }
+    th, td { text-align: right; padding: 7px 10px; border-bottom: 1px solid var(--border); white-space: nowrap; }
+    th:first-child, td:first-child { text-align: left; padding-left: 0; }
+    th { font-weight: 600; border-bottom-color: var(--muted); }
+    main h2 { margin: 1.6em 0 .4em; }
+    details { margin-top: 1.2em; } summary { font-weight: 600; cursor: pointer; margin-bottom: .5em; }
+  </style>
+</head>
+<body>
+
+<div class="page">
+<p><a href="../../index.html">Quoc Viet Le</a></p>
+<main>
+<h1>Dallas apartment calculator</h1>
+<p>How much could a buyer pay for a 200-unit apartment building in Dallas? Change the assumptions to see. The building is a made-up typical case; the asking price is $38 million and the buyer borrows 60% of the price.</p>
+<form id="terms" onsubmit="return false">
+<label>Rent per unit / month<input name="rent" type="number" min="1" max="100000" required step="any" value="1600"></label>
+<label>Occupancy (%)<input name="occ" type="number" min="0" max="100" required step="any" value="94"></label>
+<label>Year 1 costs (% of rent collected)<input name="expenses" type="number" min="0" max="100" required step="any" value="40"></label>
+<label>Exit cap (%)<input name="cap" type="number" min="0.1" max="100" required step="any" value="5.95"></label>
+<label>Equity return (%)<input name="hurdle" type="number" min="0" max="100" required step="any" value="10"></label>
+<label>Purchase price ($)<input name="price" type="number" min="1" max="1000000000" required step="any" value="38000000"></label>
+</form>
+<div class="actions"><button type="button" id="reset">Base case</button><button type="button" id="stress">Lower occupancy and higher exit cap</button></div>
+<output id="answer" aria-live="polite"></output><p id="detail"></p>
+<section><table><thead><tr><th>Period</th><th>Rent collected</th><th>Operating costs</th><th>NOI</th><th>Debt service</th><th>DSCR</th><th>Equity cash flow</th></tr></thead><tbody id="flows"></tbody></table></section>
+<h2>What changes when the exit cap moves?</h2>
+<section><table><thead><tr><th>Exit cap</th><th>Gross sale</th><th>Return ceiling</th><th>Coverage ceiling</th><th>Maximum bid</th></tr></thead><tbody id="sensitivity"></tbody></table></section>
+<p style="margin-top:1em">A higher exit cap means a lower sale price in year 5, so the buyer must pay less today. The highest price is the lower of two limits: the return the buyer wants, and the income the lender requires to cover the loan.</p>
+<details><summary>Assumptions</summary>
+<p>The buyer holds the building for five years. Rents follow my forecast for Dallas. Operating costs and a yearly reserve of $300 per unit grow 3% a year. The loan costs 6.75% and is repaid over 30 years. Buying costs 1.5% of the price and selling costs 2%. The lender requires income of at least 1.25 times the loan payments in every year. The sale price is year 6 income divided by the exit cap. This is an illustration, not investment advice.</p></details>
+</main>
+</div>
+
+<script>
+function valueDeal({rent,occ,expenses,cap,hurdle,price}){
+  const path=[1600,1599.6034567974689,1631.4298062087778,1670.8697068192985,1712.7671502705805,1756.0389095437067];
+  const annual=rent*200*12*occ/100, r=.0675/12, k=12*r/(1-(1+r)**-360);
+  const bal=((1+r)**360-(1+r)**60)/((1+r)**360-1);
+  const rows=path.map((v,i)=>{
+    const gross=annual*v/1600,cost=annual*expenses/100*1.03**i;
+    return {gross,cost,noi:gross-cost,reserve:60000*1.03**i};
+  });
+  const sale=rows[5].noi*100/cap;
+  const cash=(p,i)=>rows[i].noi-rows[i].reserve-p*.6*k+(i===4?Math.max(0,sale*.98-p*.6*bal):0);
+  const npv=p=>rows.slice(0,5).reduce((sum,x,i)=>sum+cash(p,i)/(1+hurdle/100)**(i+1),-.415*p);
+  let lo=0,hi=1e12;
+  for(let n=0;n<80;n++){let mid=(lo+hi)/2;if(npv(mid)>0)lo=mid;else hi=mid}
+  const coverage=Math.max(0,Math.min(...rows.slice(0,5).map(x=>x.noi))/(.6*k*1.25));
+  return {rows,sale,ceiling:lo,coverage,max:Math.min(lo,coverage),ds:price*.6*k,net:npv(price),flow:rows.slice(0,5).map((_,i)=>cash(price,i))};
+}
+if(typeof document!=="undefined"){
+ const el=id=>document.getElementById(id), form=el("terms");
+ const money=x=>x.toLocaleString("en-US",{style:"currency",currency:"USD",maximumFractionDigits:0});
+ const tr=xs=>"<tr>"+xs.map(x=>"<td>"+x+"</td>").join("")+"</tr>";
+ function update(){
+  for(const id of ["answer","detail","flows","sensitivity"]) el(id).textContent="";
+  if(!form.checkValidity()){el("answer").textContent="Enter a valid number in every field.";return}
+  const a=Object.fromEntries([...new FormData(form)].map(([k,v])=>[k,Number(v)])), v=valueDeal(a);
+  if(v.sale<=0){el("answer").textContent="Forward NOI must be positive to capitalize the property.";return}
+  el("answer").textContent="Maximum bid   "+money(v.max)+"   /   "+(v.max<a.price?"Above limit at the proposed price":"Within both limits");
+  el("detail").textContent="At "+money(a.price)+", equity NPV is "+money(v.net)+". The "+(v.ceiling<v.coverage?"equity return":"debt coverage")+" requirement limits the bid.";
+  el("flows").innerHTML=tr(["Closing","–","–","–","–","–",money(-a.price*.415)])+v.rows.map((x,i)=>tr([i===5?"Forward":i+1,...[x.gross,x.cost,x.noi].map(money),i===5?"–":money(v.ds),i===5?"–":(x.noi/v.ds).toFixed(3)+"×",i===5?"–":money(v.flow[i])])).join("");
+  el("sensitivity").innerHTML=[a.cap-.5,a.cap,a.cap+.5].filter(cap=>cap>0).map(cap=>{const x=valueDeal({...a,cap});return tr([cap.toFixed(3)+"%",...[x.sale,x.ceiling,x.coverage,x.max].map(money)])}).join("");
+ }
+ el("reset").onclick=()=>{form.reset();update()};
+ el("stress").onclick=()=>{form.reset();form.elements.occ.value=89;form.elements.cap.value=6.75;update()};
+ form.oninput=update;update();
+}
+</script>
+</body>
+</html>
