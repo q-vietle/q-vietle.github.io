@@ -4,6 +4,7 @@ Run after a project's results change:  python tools/figures.py
 The numbers are in tools/figures.json, with the file in each project that they come from.
 """
 import json
+import math
 import re
 from pathlib import Path
 
@@ -195,8 +196,38 @@ def athletes(d):
     return svg(base + 8, d["alt"], out)
 
 
+def devices(d):
+    """One dot per person on a log scale; the four with exchanged files in orange."""
+    x0, x1, top, base = 34, W - 6, 34, 190
+    x = lambda i: x0 + 10 + i / (len(d["rows"]) - 1) * (x1 - x0 - 16)
+    y = lambda v: base - math.log(v / .1) / math.log(120) * (base - top)
+    out = [text(0, 15, d["title"], "b")]
+    for t in (.1, 1, 10):
+        out += [line(x0, y(t), x1, y(t)), text(x0 - 6, y(t) + 4, f"{t:g}", "m", "end")]
+    out += [f'<circle cx="{x(i):.1f}" cy="{y(v):.1f}" r="4" class="{"signal" if swapped else "blue"}"/>' for i, (v, swapped) in enumerate(d["rows"])]
+    out += [text(x(5.2), y(.22), "IDs 1637 to 1640: files exchanged", ""), text(x(28), y(2.6), "the other 47 people", "m", "middle")]
+    return svg(base + 8, d["alt"], out)
+
+
+def toenail(d):
+    """Two treatments by month."""
+    x0, x1, top, base = 42, W - 14, 38, 186
+    x = lambda m: x0 + 8 + m / 12 * (x1 - x0 - 16)
+    y = lambda v: base - v / 100 * (base - top)
+    out = [text(0, 15, d["title"], "b")]
+    for t in (0, 50, 100):
+        out += [line(x0, y(t), x1, y(t)), text(x0 - 6, y(t) + 4, f"{t}%", "m", "end")]
+    for name, cls in (("itraconazole", "signal"), ("terbinafine", "blue")):
+        points = [(x(m), y(v)) for m, v in zip(d["months"], d[name])]
+        out += [path(points, f"l{cls}")] + [f'<circle cx="{px:.1f}" cy="{py:.1f}" r="4" class="{cls}"/>' for px, py in points]
+    out += [text(x(m), base + 18, m, "m", "middle") for m in d["months"]]
+    for i, (name, cls) in enumerate((("Itraconazole", "signal"), ("Terbinafine", "blue"))):
+        out += [f'<circle cx="{x(7.6):.1f}" cy="{58 + 20 * i}" r="5" class="{cls}"/>', text(x(7.6) + 11, 62 + 20 * i, name)]
+    return svg(base + 24, d["alt"], out)
+
+
 DRAW = {"hcmc": districts, "readmission": readmission, "email": intervals, "var": var, "dallas": lines, "dirichlet": tries,
-        "king": months, "vaccine": pairs, "scoring": shares, "athletes": athletes}
+        "king": months, "vaccine": pairs, "scoring": shares, "athletes": athletes, "devices": devices, "toenail": toenail}
 
 if __name__ == "__main__":
     for file in ("research/index.html", "projects/index.html"):
