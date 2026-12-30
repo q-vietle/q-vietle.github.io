@@ -213,9 +213,9 @@ def toenail(d):
     """Two treatments by month."""
     x0, x1, top, base = 42, W - 14, 38, 186
     x = lambda m: x0 + 8 + m / 12 * (x1 - x0 - 16)
-    y = lambda v: base - v / 100 * (base - top)
+    y = lambda v: base - v / 40 * (base - top)
     out = [text(0, 15, d["title"], "b")]
-    for t in (0, 50, 100):
+    for t in (0, 20, 40):
         out += [line(x0, y(t), x1, y(t)), text(x0 - 6, y(t) + 4, f"{t}%", "m", "end")]
     for name, cls in (("itraconazole", "signal"), ("terbinafine", "blue")):
         points = [(x(m), y(v)) for m, v in zip(d["months"], d[name])]
